@@ -4,12 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>👑EL OJO DE HORUS🔥 — Radar Estadístico & Proyecciones</title>
-  <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#0f172a" />
   <!-- SDK oficial de Telegram Mini Apps -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <!-- SDK oficial de Monetag para Rewarded Interstitial -->
-  <script src="//libtl.com/sdk.js" data-zone="10088762" data-sdk="show_10088762"></script>
+  <!-- SDK oficial de Adsgram para monetización en Telegram Mini Apps -->
+  <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -48,21 +46,15 @@
 </head>
 <body class="bg-obsidian text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-amber-500 selection:text-slate-950">
 
-  <!-- Contenedor de mensajes flotantes (Toast) -->
+  <!-- Notificaciones Toast -->
   <div id="toast-container" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2 max-w-sm ml-auto pointer-events-none"></div>
 
-  <!-- CABECERA COMPACTA -->
+  <!-- CABECERA COMPACTA (OPTIMIZADA PARA TELEGRAM MINI APP Y GOOGLE SITES) -->
   <header class="bg-panel/95 backdrop-blur-md border-b border-slate-800/90 sticky top-0 z-30">
     <div class="max-w-5xl mx-auto px-3 sm:px-5 py-3 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5">
         <div class="w-10 h-10 rounded-full bg-white border-2 border-emerald-500 flex items-center justify-center shadow-md overflow-hidden shrink-0">
-          <img
-            src="img/logo.png"
-            alt="Logo EL OJO DE HORUS"
-            class="w-full h-full object-cover"
-            onerror="if(!this.dataset.s){this.dataset.s='1';this.src='img/logo.jpg';}else if(this.dataset.s==='1'){this.dataset.s='2';this.src='logo.png';}else{this.style.display='none';this.nextElementSibling.style.display='block';}"
-          />
-          <svg style="display:none" viewBox="0 0 200 200" class="w-full h-full">
+          <svg viewBox="0 0 200 200" class="w-full h-full">
             <circle cx="100" cy="100" r="95" fill="#ffffff" stroke="#00c820" stroke-width="7"/>
             <path d="M16 96 C48 42, 152 42, 186 96 C152 62, 48 62, 16 96 Z" fill="#8fa195"/>
             <path d="M16 102 C50 60, 150 60, 186 102 C150 144, 50 144, 16 102 Z" fill="#f4f7f5" stroke="#536358" stroke-width="2.5"/>
@@ -78,22 +70,23 @@
             <h1 class="font-extrabold text-sm sm:text-base tracking-tight text-amber-400">👑EL OJO DE HORUS🔥</h1>
             <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-bold text-emerald-400">EN VIVO</span>
           </div>
-          <div class="flex items-center gap-2 text-[11px] text-slate-400">
-            <span class="hidden sm:inline">Monitor Estadístico de Tendencias</span>
-            <span class="hidden sm:inline">•</span>
-            <div class="flex flex-col leading-tight">
-              <span id="live-clock" class="font-mono text-slate-200 font-semibold">--:--:--</span>
-              <span id="live-date" class="font-mono text-amber-300 text-[10px]">--/--/----</span>
-            </div>
-          </div>
+          <p class="text-[11px] text-slate-400 flex items-center gap-2">
+            <span>Monitor Estadístico de Tendencias</span>
+            <span>•</span>
+            <span id="live-clock" class="font-mono text-slate-300">--:--:--</span>
+          </p>
         </div>
       </div>
 
-      <!-- Indicador de estado en vivo -->
+      <!-- Estado en la Nube y Consola de Operador -->
       <div class="flex items-center gap-2">
-        <span id="cloud-status-pill" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[10px] font-mono text-emerald-400">
-          ● Radar Activo
+        <span id="cloud-status-pill" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[10px] font-mono text-emerald-400">
+          ● Conectando...
         </span>
+        <button onclick="toggleOperatorPanel()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition flex items-center gap-1.5">
+          <span>🎛️</span>
+          <span class="hidden sm:inline">Actualizar Resultados</span>
+        </button>
       </div>
     </div>
   </header>
@@ -101,33 +94,14 @@
   <!-- CONTENIDO PRINCIPAL -->
   <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-5 py-4 space-y-5">
 
-    <!-- BANNER DE ACTIVACIÓN DE NOTIFICACIONES PUSH / TELEGRAM -->
-    <section id="push-optin-banner" class="bg-gradient-to-r from-amber-500/15 via-slate-900 to-emerald-500/15 border border-amber-500/40 rounded-2xl p-3.5 sm:px-5 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-lg">
-      <div class="flex items-center gap-3 text-center sm:text-left">
-        <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-xl shrink-0">
-          🔔
-        </div>
-        <div>
-          <h2 class="font-extrabold text-xs sm:text-sm text-white">Alertas Automáticas de Sorteos y Proyecciones</h2>
-          <p id="push-status-subtitle" class="text-[11px] text-slate-300">Recibe avisos directos en tu Telegram antes de los bloques clave del día.</p>
-        </div>
-      </div>
-      <button id="btn-toggle-push" onclick="toggleUserPushNotifications()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs shadow-lg shadow-amber-500/20 transition flex items-center justify-center gap-2 shrink-0">
-        <span>🔔 Activar notificaciones push para no perderte ningún sorteo</span>
-      </button>
-    </section>
-
-    <!-- PANEL COLAPSABLE DE OPERADOR (PROTEGIDO CON PIN) -->
+    <!-- PANEL COLAPSABLE DE OPERADOR (RESPALDO MANUAL) -->
     <section id="operator-panel" class="hidden bg-panel border border-amber-500/40 rounded-2xl p-4 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
         <div>
-          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Consola Autorizada de Sincronización</span>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Consola de Sincronización Horaria</span>
           <h2 class="font-extrabold text-sm text-white">Publicar Resultado Oficial de la Hora</h2>
         </div>
-        <div class="flex items-center gap-2">
-          <button onclick="lockOperatorSession()" class="text-[11px] text-rose-400 hover:underline px-2 font-semibold">Bloquear Sesión</button>
-          <button onclick="toggleOperatorPanel(false)" class="text-slate-400 hover:text-white text-sm px-2">✕</button>
-        </div>
+        <button onclick="toggleOperatorPanel()" class="text-slate-400 hover:text-white text-sm px-2">✕</button>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
@@ -135,7 +109,7 @@
         <div class="bg-obsidian border border-slate-800 rounded-xl p-3.5 space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="font-extrabold text-amber-400">🦁 LOTTO ACTIVO</span>
-            <span id="op-status-la" class="font-mono text-[10px] text-slate-400">Hora actual: --</span>
+            <span id="op-status-la" class="font-mono text-[10px] text-slate-400">Último: --</span>
           </div>
           <div class="grid grid-cols-2 gap-2">
             <div>
@@ -148,7 +122,7 @@
             </div>
           </div>
           <button onclick="publishDrawResult('lotto_activo')" class="w-full py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold transition">
-            ⚡ Publicar Resultado Oficial
+            ⚡ Publicar & Recalcular Proyección
           </button>
         </div>
 
@@ -156,7 +130,7 @@
         <div class="bg-obsidian border border-slate-800 rounded-xl p-3.5 space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="font-extrabold text-emerald-400">🐔 LA GRANJITA</span>
-            <span id="op-status-lg" class="font-mono text-[10px] text-slate-400">Hora actual: --</span>
+            <span id="op-status-lg" class="font-mono text-[10px] text-slate-400">Último: --</span>
           </div>
           <div class="grid grid-cols-2 gap-2">
             <div>
@@ -169,14 +143,14 @@
             </div>
           </div>
           <button onclick="publishDrawResult('la_granjita')" class="w-full py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold transition">
-            ⚡ Publicar Resultado Oficial
+            ⚡ Publicar & Recalcular Proyección
           </button>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-slate-400">
-        <span>Nota: Tras publicar manualmente, el Cerebro recalculará los 3 animalitos con mayor probabilidad en el siguiente ciclo.</span>
-        <button onclick="resetAllUnlocksForTest()" class="text-amber-400 hover:underline font-semibold">🔒 Reiniciar candados</button>
+        <span>Nota: Al cambiar el bloque horario desde Firebase o el operador, se reinicia el candado de proyección.</span>
+        <button onclick="resetAllUnlocksForTest()" class="text-amber-400 hover:underline font-semibold">🔒 Probar reinicio de candados</button>
       </div>
     </section>
 
@@ -189,28 +163,9 @@
     </footer>
   </main>
 
-  <!-- MODAL DE PIN PARA PANEL OPERADOR -->
-  <div id="pin-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="bg-panel border border-amber-500/40 rounded-2xl max-w-xs w-full p-5 space-y-4 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-        <h3 class="font-extrabold text-sm text-amber-400 flex items-center gap-1.5">
-          <span>🔐</span> <span>Acceso Operador</span>
-        </h3>
-        <button onclick="closePinModal()" class="text-slate-400 hover:text-white text-sm px-1.5">✕</button>
-      </div>
-      <p class="text-xs text-slate-300">Ingresa el PIN de administrador para abrir la consola manual de resultados.</p>
-      <div class="space-y-2">
-        <input id="operator-pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="••••" onkeydown="if(event.key==='Enter') verifyOperatorPin()" class="w-full text-center tracking-[0.4em] font-mono text-lg font-extrabold bg-obsidian border border-slate-700 focus:border-amber-500 rounded-xl px-3 py-2.5 text-white outline-none" />
-        <p id="pin-error-msg" class="hidden text-[11px] text-rose-400 text-center font-semibold">PIN incorrecto. Intenta nuevamente.</p>
-      </div>
-      <div class="flex items-center justify-end gap-2">
-        <button onclick="closePinModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold">Cancelar</button>
-        <button onclick="verifyOperatorPin()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold">Entrar</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL MONETIZADO DE DESBLOQUEO ESTRICTO -->
+  <!-- ========================================================================= -->
+  <!-- MODAL MONETIZADO DE DESBLOQUEO POR SORTEO Y HORA (CON ANUNCIO)            -->
+  <!-- ========================================================================= -->
   <div id="ad-unlock-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
     <div class="bg-panel border border-amber-500/50 rounded-2xl max-w-md w-full p-5 space-y-4 shadow-2xl relative overflow-hidden">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
@@ -229,18 +184,17 @@
         <div class="py-4 px-3 rounded-xl bg-gradient-to-br from-slate-900 via-slate-800/70 to-slate-900 border border-slate-700/60 space-y-2.5">
           <div class="text-3xl">👑</div>
           <p class="font-extrabold text-sm text-amber-400">Análisis Estadístico Avanzado</p>
-          <p id="ad-modal-desc" class="text-xs text-slate-300 leading-relaxed">
-            Visualiza el anuncio patrocinado completo para liberar los 3 animalitos con mayor probabilidad de <strong id="ad-modal-target-label" class="text-white">esta hora</strong> sin costo.
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Visualiza este breve anuncio patrocinado para liberar el cálculo de tendencia de <strong id="ad-modal-target-label" class="text-white">esta hora</strong> sin costo.
           </p>
-        </div>
-
-        <div id="ad-warning-box" class="hidden bg-rose-500/15 border border-rose-500/40 rounded-lg p-2.5 text-[11px] text-rose-300 font-semibold">
-          ⚠️ Debes completar la visualización del anuncio para liberar la proyección.
+          <a id="ad-sponsor-link" href="https://uplcm.com/4/12319976" target="_blank" rel="noopener noreferrer" class="inline-block mt-1 px-3.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-[11px] font-bold transition">
+            🔗 Abrir Enlace Patrocinado
+          </a>
         </div>
 
         <div class="space-y-1.5">
           <div class="flex items-center justify-between text-[11px] font-mono">
-            <span id="ad-status-label" class="text-slate-400">Verificando anuncio patrocinado...</span>
+            <span class="text-slate-400">Verificando visualización...</span>
             <span id="ad-countdown-text" class="text-amber-400 font-bold">5s</span>
           </div>
           <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
@@ -253,9 +207,6 @@
         <button onclick="closeAdModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs">
           Cancelar
         </button>
-        <button id="ad-retry-btn" onclick="retryRewardedAd()" class="hidden px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs transition">
-          🔄 Ver Anuncio de Nuevo
-        </button>
         <button id="ad-confirm-btn" disabled onclick="completeAdUnlock()" class="px-5 py-2.5 rounded-xl bg-slate-700 text-slate-400 font-extrabold text-xs transition cursor-not-allowed">
           ⏳ Espera 5s...
         </button>
@@ -263,11 +214,13 @@
     </div>
   </div>
 
-  <!-- VISTA PURA CONECTADA A FIRESTORE (PINTA EXCLUSIVAMENTE LOS 3 PROBABLES DEL CEREBRO) -->
+  <!-- ========================================================================= -->
+  <!-- VISTA EN TIEMPO REAL ALIMENTADA POR FIREBASE Y CEREBRO                    -->
+  <!-- ========================================================================= -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const CONFIG_PRODUCCION = {
       firebase: {
@@ -278,90 +231,51 @@
         messagingSenderId: "1052108888599",
         appId: "1:1052108888599:web:494b17e28e0f9f097d9a52"
       },
-      operatorPin: "2026",
-      publicShareUrl: "https://el-ojo-de-horus.github.io/radar-proyecciones/",
+      monetagDirectLink: "https://uplcm.com/4/12319976",
+      adsgramBlockId: "",
       webAdDurationSeconds: 5
     };
 
     const ANIMALITOS_CATALOG = [
-      { num: '00', code: '00', name: 'BALLENA', emoji: '🐳', sector: 'Agua' },
-      { num: '0', code: '0', name: 'DELFÍN', emoji: '🐬', sector: 'Agua' },
-      { num: '1', code: '01', name: 'CARNERO', emoji: '🐏', sector: 'Tierra' },
-      { num: '2', code: '02', name: 'TORO', emoji: '🐃', sector: 'Tierra' },
-      { num: '3', code: '03', name: 'CIEMPIÉS', emoji: '🐛', sector: 'Tierra' },
-      { num: '4', code: '04', name: 'ALACRÁN', emoji: '🦂', sector: 'Tierra' },
-      { num: '5', code: '05', name: 'LEÓN', emoji: '🦁', sector: 'Selva' },
-      { num: '6', code: '06', name: 'RANA', emoji: '🐸', sector: 'Agua' },
-      { num: '7', code: '07', name: 'PERICO', emoji: '🦜', sector: 'Aire' },
-      { num: '8', code: '08', name: 'RATÓN', emoji: '🐭', sector: 'Tierra' },
-      { num: '9', code: '09', name: 'ÁGUILA', emoji: '🦅', sector: 'Aire' },
-      { num: '10', code: '10', name: 'TIGRE', emoji: '🐯', sector: 'Selva' },
-      { num: '11', code: '11', name: 'GATO', emoji: '🐱', sector: 'Doméstico' },
-      { num: '12', code: '12', name: 'CABALLO', emoji: '🐎', sector: 'Granja' },
-      { num: '13', code: '13', name: 'MONO', emoji: '🐵', sector: 'Selva' },
-      { num: '14', code: '14', name: 'PALOMA', emoji: '🕊', sector: 'Aire' },
-      { num: '15', code: '15', name: 'ZORRO', emoji: '🦊', sector: 'Selva' },
-      { num: '16', code: '16', name: 'OSO', emoji: '🐻', sector: 'Selva' },
-      { num: '17', code: '17', name: 'PAVO', emoji: '🦃', sector: 'Granja' },
-      { num: '18', code: '18', name: 'BURRO', emoji: '🐴', sector: 'Granja' },
-      { num: '19', code: '19', name: 'CHIVO', emoji: '🐐', sector: 'Granja' },
-      { num: '20', code: '20', name: 'COCHINO', emoji: '🐷', sector: 'Granja' },
-      { num: '21', code: '21', name: 'GALLO', emoji: '🐓', sector: 'Granja' },
-      { num: '22', code: '22', name: 'CAMELLO', emoji: '🐪', sector: 'Tierra' },
-      { num: '23', code: '23', name: 'CEBRA', emoji: '🦓', sector: 'Selva' },
-      { num: '24', code: '24', name: 'IGUANA', emoji: '🦎', sector: 'Tierra' },
-      { num: '25', code: '25', name: 'GALLINA', emoji: '🐔', sector: 'Granja' },
-      { num: '26', code: '26', name: 'VACA', emoji: '🐮', sector: 'Granja' },
-      { num: '27', code: '27', name: 'PERRO', emoji: '🐶', sector: 'Doméstico' },
-      { num: '28', code: '28', name: 'ZAMURO', emoji: '⬛️', sector: 'Aire' },
-      { num: '29', code: '29', name: 'ELEFANTE', emoji: '🐘', sector: 'Selva' },
-      { num: '30', code: '30', name: 'CAIMÁN', emoji: '🐊', sector: 'Agua' },
-      { num: '31', code: '31', name: 'LAPA', emoji: '🦦', sector: 'Selva' },
-      { num: '32', code: '32', name: 'ARDILLA', emoji: '🐿', sector: 'Selva' },
-      { num: '33', code: '33', name: 'PESCADO', emoji: '🐟', sector: 'Agua' },
-      { num: '34', code: '34', name: 'VENADO', emoji: '🦌', sector: 'Selva' },
-      { num: '35', code: '35', name: 'JIRAFA', emoji: '🦒', sector: 'Selva' },
-      { num: '36', code: '36', name: 'CULEBRA', emoji: '🐍', sector: 'Tierra' }
+      { num: '0', name: 'Delfín', emoji: '🐬', sector: 'Agua' },
+      { num: '00', name: 'Ballena', emoji: '🐋', sector: 'Agua' },
+      { num: '1', name: 'Carnero', emoji: '🐏', sector: 'Tierra' },
+      { num: '2', name: 'Toro', emoji: '🐂', sector: 'Tierra' },
+      { num: '3', name: 'Ciempiés', emoji: '🐛', sector: 'Tierra' },
+      { num: '4', name: 'Alacrán', emoji: '🦂', sector: 'Tierra' },
+      { num: '5', name: 'León', emoji: '🦁', sector: 'Selva' },
+      { num: '6', name: 'Rana', emoji: '🐸', sector: 'Agua' },
+      { num: '7', name: 'Perico', emoji: '🦜', sector: 'Aire' },
+      { num: '8', name: 'Ratón', emoji: '🐭', sector: 'Tierra' },
+      { num: '9', name: 'Águila', emoji: '🦅', sector: 'Aire' },
+      { num: '10', name: 'Tigre', emoji: '🐯', sector: 'Selva' },
+      { num: '11', name: 'Gato', emoji: '🐱', sector: 'Doméstico' },
+      { num: '12', name: 'Caballo', emoji: '🐴', sector: 'Granja' },
+      { num: '13', name: 'Mono', emoji: '🐒', sector: 'Selva' },
+      { num: '14', name: 'Paloma', emoji: '🕊️', sector: 'Aire' },
+      { num: '15', name: 'Zorro', emoji: '🦊', sector: 'Selva' },
+      { num: '16', name: 'Oso', emoji: '🐻', sector: 'Selva' },
+      { num: '17', name: 'Pavo', emoji: '🦃', sector: 'Granja' },
+      { num: '18', name: 'Burro', emoji: '🫏', sector: 'Granja' },
+      { num: '19', name: 'Chivo', emoji: '🐐', sector: 'Granja' },
+      { num: '20', name: 'Cochino', emoji: '🐷', sector: 'Granja' },
+      { num: '21', name: 'Gallo', emoji: '🐓', sector: 'Granja' },
+      { num: '22', name: 'Camello', emoji: '🐫', sector: 'Tierra' },
+      { num: '23', name: 'Cebra', emoji: '🦓', sector: 'Selva' },
+      { num: '24', name: 'Iguana', emoji: '🦎', sector: 'Tierra' },
+      { num: '25', name: 'Gallina', emoji: '🐔', sector: 'Granja' },
+      { num: '26', name: 'Vaca', emoji: '🐄', sector: 'Granja' },
+      { num: '27', name: 'Perro', emoji: '🐕', sector: 'Doméstico' },
+      { num: '28', name: 'Zamuro', emoji: '🦅', sector: 'Aire' },
+      { num: '29', name: 'Elefante', emoji: '🐘', sector: 'Selva' },
+      { num: '30', name: 'Caimán', emoji: '🐊', sector: 'Agua' },
+      { num: '31', name: 'Lapa', emoji: '🐹', sector: 'Selva' },
+      { num: '32', name: 'Ardilla', emoji: '🐿️', sector: 'Selva' },
+      { num: '33', name: 'Pescado', emoji: '🐟', sector: 'Agua' },
+      { num: '34', name: 'Venado', emoji: '🦌', sector: 'Selva' },
+      { num: '35', name: 'Jirafa', emoji: '🦒', sector: 'Selva' },
+      { num: '36', name: 'Culebra', emoji: '🐍', sector: 'Tierra' }
     ];
-
-    window.handleAnimalImgError = function(imgEl, code) {
-      try {
-        const step = parseInt(imgEl.dataset.fallbackStep || '0', 10);
-        if (step === 0) {
-          imgEl.dataset.fallbackStep = '1';
-          imgEl.src = `animalitos/${code}.png`;
-        } else if (step === 1) {
-          imgEl.dataset.fallbackStep = '2';
-          imgEl.src = `animalitos/animalitos/${code}.jpg`;
-        } else if (step === 2) {
-          imgEl.dataset.fallbackStep = '3';
-          imgEl.src = `animalitos/${code}.jpg`;
-        } else {
-          imgEl.style.display = 'none';
-          if (imgEl.nextElementSibling) {
-            imgEl.nextElementSibling.style.display = 'flex';
-          }
-        }
-      } catch (e) {
-        imgEl.style.display = 'none';
-      }
-    };
-
-    function renderAnimalVisual(item, sizeClass = 'w-12 h-12', emojiClass = 'text-3xl') {
-      const code = item.code || item.num;
-      return `
-        <div class="${sizeClass} rounded-full bg-black border border-emerald-500/40 overflow-hidden flex items-center justify-center shadow-md shrink-0 relative">
-          <img
-            src="animalitos/animalitos/${code}.png"
-            alt="${item.num} ${item.name}"
-            loading="lazy"
-            class="w-full h-full object-cover scale-[1.58]"
-            onerror="handleAnimalImgError(this, '${code}')"
-          />
-          <span style="display:none" class="w-full h-full items-center justify-center ${emojiClass}">${item.emoji}</span>
-        </div>
-      `;
-    }
 
     const DRAW_HOURS = [
       '08:00 AM', '09:00 AM', '10:00 AM', '11:00 AM', '12:00 PM',
@@ -369,68 +283,23 @@
       '06:00 PM', '07:00 PM'
     ];
 
-    function normalizeHourLabel(hourStr) {
-      if (!hourStr) return '';
-      const clean = String(hourStr).toUpperCase().replace(/\s+/g, ' ').trim();
-      const match = clean.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/);
-      if (!match) return clean;
-      const hh = match[1].padStart(2, '0');
-      return `${hh}:${match[2]} ${match[3]}`;
-    }
-
-    function getHourOrderIndex(hourStr) {
-      const norm = normalizeHourLabel(hourStr);
-      const idx = DRAW_HOURS.indexOf(norm);
-      return idx === -1 ? 999 : idx;
-    }
-
-    function normalizeAnimalNum(numStr) {
-      const raw = String(numStr ?? '0').trim();
-      if (raw === '00') return '00';
-      const parsed = parseInt(raw, 10);
-      return Number.isNaN(parsed) ? '0' : String(parsed);
-    }
-
-    function sortHistoryChronologically(historyList = []) {
-      const mapByHour = new Map();
-      (historyList || []).forEach(entry => {
-        if (!entry || !entry.hour || entry.num === undefined) return;
-        const normHour = normalizeHourLabel(entry.hour);
-        mapByHour.set(normHour, {
-          hour: normHour,
-          num: normalizeAnimalNum(entry.num),
-          isHit: Boolean(entry.isHit)
-        });
-      });
-
-      return Array.from(mapByHour.values()).sort(
-        (a, b) => getHourOrderIndex(a.hour) - getHourOrderIndex(b.hour)
-      );
-    }
-
     function getAnimalByNum(numStr) {
-      const normalized = normalizeAnimalNum(numStr);
-      return ANIMALITOS_CATALOG.find(a => a.num === normalized) || ANIMALITOS_CATALOG[1];
+      const normalized = String(numStr ?? '0').trim();
+      return ANIMALITOS_CATALOG.find(a => a.num === normalized) || ANIMALITOS_CATALOG[0];
     }
 
     function getNextHourLabel(currentHour) {
-      const norm = normalizeHourLabel(currentHour);
-      const idx = DRAW_HOURS.indexOf(norm);
+      const idx = DRAW_HOURS.indexOf(currentHour);
       if (idx === -1 || idx >= DRAW_HOURS.length - 1) return DRAW_HOURS[0];
       return DRAW_HOURS[idx + 1];
     }
 
-    function getVenezuelaDateObj() {
-      const now = new Date();
-      return new Date(now.toLocaleString('en-US', { timeZone: 'America/Caracas' }));
-    }
-
     function getTodayStamp() {
-      const veTime = getVenezuelaDateObj();
-      return `${veTime.getFullYear()}-${String(veTime.getMonth() + 1).padStart(2, '0')}-${String(veTime.getDate()).padStart(2, '0')}`;
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    const LOCAL_STATE_KEY = 'ojo_horus_radar_state_v3';
+    const LOCAL_STATE_KEY = 'ojo_horus_radar_state_v1';
     const memoryUnlocks = {};
 
     function safeGetStorage(key) {
@@ -451,6 +320,25 @@
       return false;
     }
 
+    function cleanupStaleUnlocks() {
+      const todayPrefix = `_${getTodayStamp()}_`;
+      Object.keys(memoryUnlocks).forEach(k => {
+        if (!k.includes(todayPrefix)) delete memoryUnlocks[k];
+      });
+      try {
+        if (window.localStorage) {
+          const keysToRemove = [];
+          for (let i = 0; i < window.localStorage.length; i++) {
+            const k = window.localStorage.key(i);
+            if (k && k.startsWith('unlocked_') && !k.includes(todayPrefix)) {
+              keysToRemove.push(k);
+            }
+          }
+          keysToRemove.forEach(k => window.localStorage.removeItem(k));
+        }
+      } catch (e) {}
+    }
+
     function getUnlockStorageKey(sorteo, drawId) {
       return `unlocked_${sorteo}_${drawId}`;
     }
@@ -467,134 +355,17 @@
       safeSetStorage(key, '1');
     }
 
-    function isOperatorAuthorized() {
-      try {
-        return sessionStorage.getItem('ojo_horus_op_auth') === '1';
-      } catch (e) {
-        return false;
-      }
-    }
-
-    function requestOperatorAccess() {
-      const panel = document.getElementById('operator-panel');
-      if (panel && !panel.classList.contains('hidden')) {
-        toggleOperatorPanel(false);
-        return;
-      }
-      if (isOperatorAuthorized()) {
-        toggleOperatorPanel(true);
-        return;
-      }
-      const modal = document.getElementById('pin-modal');
-      const input = document.getElementById('operator-pin-input');
-      const err = document.getElementById('pin-error-msg');
-      if (err) err.classList.add('hidden');
-      if (input) input.value = '';
-      if (modal) {
-        modal.classList.remove('hidden');
-        setTimeout(() => input?.focus(), 80);
-      }
-    }
-
-    function closePinModal() {
-      document.getElementById('pin-modal')?.classList.add('hidden');
-    }
-
-    function verifyOperatorPin() {
-      const input = document.getElementById('operator-pin-input');
-      const err = document.getElementById('pin-error-msg');
-      const entered = (input?.value || '').trim();
-      if (entered === CONFIG_PRODUCCION.operatorPin) {
-        try { sessionStorage.setItem('ojo_horus_op_auth', '1'); } catch (e) {}
-        closePinModal();
-        toggleOperatorPanel(true);
-        showToast('🔓 Acceso de operador autorizado');
-      } else {
-        if (err) err.classList.remove('hidden');
-        if (input) {
-          input.value = '';
-          input.focus();
-        }
-      }
-    }
-
-    function lockOperatorSession() {
-      try { sessionStorage.removeItem('ojo_horus_op_auth'); } catch (e) {}
-      toggleOperatorPanel(false);
-      showToast('🔐 Sesión de operador bloqueada');
-    }
-
-    function shareHitOnTelegram(sorteoTitle, hour, num, name) {
-      const shareText = `🎯 ¡ACIERTO VERIFICADO en EL OJO DE HORUS!\n\n🔥 ${sorteoTitle} (${hour}): Salió el #${num} ${name}\n\n📲 Consulta gratis los 3 animalitos con mayor probabilidad de la próxima hora aquí:`;
-      const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(CONFIG_PRODUCCION.publicShareUrl)}&text=${encodeURIComponent(shareText)}`;
-      try {
-        if (window.Telegram?.WebApp?.openTelegramLink) {
-          window.Telegram.WebApp.openTelegramLink(shareUrl);
-          return;
-        }
-      } catch (e) {}
-      window.open(shareUrl, '_blank', 'noopener,noreferrer');
-    }
-
-    function getSortLogoSVG(sorteoKey, sizeClass = 'w-11 h-11') {
-      if (sorteoKey === 'lotto_activo') {
-        return `
-          <svg viewBox="0 0 120 120" class="${sizeClass} shrink-0 drop-shadow-md" aria-label="Logo Lotto Activo">
-            <defs>
-              <radialGradient id="laGreenGrad" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#15803d"/>
-                <stop offset="100%" stop-color="#064e3b"/>
-              </radialGradient>
-            </defs>
-            <circle cx="60" cy="60" r="56" fill="#facc15" stroke="#ca8a04" stroke-width="3"/>
-            <circle cx="60" cy="14" r="9" fill="#ffffff"/>
-            <circle cx="92" cy="27" r="9" fill="#ffffff"/>
-            <circle cx="106" cy="60" r="9" fill="#ffffff"/>
-            <circle cx="92" cy="93" r="9" fill="#ffffff"/>
-            <circle cx="60" cy="106" r="9" fill="#ffffff"/>
-            <circle cx="28" cy="93" r="9" fill="#ffffff"/>
-            <circle cx="14" cy="60" r="9" fill="#ffffff"/>
-            <circle cx="28" cy="27" r="9" fill="#ffffff"/>
-            <circle cx="60" cy="60" r="41" fill="url(#laGreenGrad)" stroke="#fde047" stroke-width="2"/>
-            <text x="60" y="42" text-anchor="middle" fill="#fde047" font-family="Inter, sans-serif" font-weight="900" font-size="6.5" letter-spacing="0.8">EL PATRONUS</text>
-            <text x="60" y="61" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-style="italic" font-weight="900" font-size="19">Lotto</text>
-            <text x="60" y="79" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-style="italic" font-weight="900" font-size="18">Activo</text>
-          </svg>
-        `;
-      }
-      return `
-        <svg viewBox="0 0 120 120" class="${sizeClass} shrink-0 drop-shadow-md" aria-label="Logo La Granjita">
-          <defs>
-            <radialGradient id="lgRimGrad" cx="50%" cy="50%" r="50%">
-              <stop offset="70%" stop-color="#15803d"/>
-              <stop offset="100%" stop-color="#052e16"/>
-            </radialGradient>
-          </defs>
-          <circle cx="60" cy="60" r="56" fill="url(#lgRimGrad)" stroke="#facc15" stroke-width="3"/>
-          <circle cx="60" cy="60" r="41" fill="#111827" stroke="#dc2626" stroke-width="7" stroke-dasharray="10 10"/>
-          <circle cx="60" cy="60" r="33" fill="#14532d" stroke="#facc15" stroke-width="1.5"/>
-          <g transform="rotate(-7 60 60)">
-            <rect x="26" y="29" width="28" height="19" rx="5" fill="#090d16"/>
-            <rect x="6" y="43" width="108" height="31" rx="7" fill="#090d16"/>
-            <text x="40" y="43" text-anchor="middle" fill="#facc15" font-family="Inter, sans-serif" font-weight="900" font-size="14" letter-spacing="-0.5">LA</text>
-            <text x="60" y="67" text-anchor="middle" fill="#facc15" font-family="Inter, sans-serif" font-weight="900" font-size="22.5" letter-spacing="-0.8">GRANJITA</text>
-          </g>
-        </svg>
-      `;
-    }
-
     const radarState = {
       lotto_activo: {
         key: 'lotto_activo',
         title: 'LOTTO ACTIVO',
         icon: '🦁',
         accent: 'amber',
-        dateStamp: getTodayStamp(),
-        lastHour: '',
-        nextHour: DRAW_HOURS[0],
-        lastNum: '0',
-        drawId: `${getTodayStamp()}_${DRAW_HOURS[0]}`,
-        history: [],
+        lastHour: '08:00 AM',
+        nextHour: '09:00 AM',
+        lastNum: '12',
+        drawId: `${getTodayStamp()}_09:00 AM`,
+        history: [{ hour: '08:00 AM', num: '12' }],
         hits: [],
         projection: null
       },
@@ -603,150 +374,167 @@
         title: 'LA GRANJITA',
         icon: '🐔',
         accent: 'emerald',
-        dateStamp: getTodayStamp(),
-        lastHour: '',
-        nextHour: DRAW_HOURS[0],
-        lastNum: '0',
-        drawId: `${getTodayStamp()}_${DRAW_HOURS[0]}`,
-        history: [],
+        lastHour: '08:00 AM',
+        nextHour: '09:00 AM',
+        lastNum: '35',
+        drawId: `${getTodayStamp()}_09:00 AM`,
+        history: [{ hour: '08:00 AM', num: '35' }],
         hits: [],
         projection: null
       }
     };
 
-    function createEmptyDrawForToday(key, title, icon, accent, todayStamp) {
+    function appendUniqueHistory(existingHistory, entry) {
+      const list = Array.isArray(existingHistory) ? [...existingHistory] : [];
+      const last = list[list.length - 1];
+      if (!last || last.hour !== entry.hour || String(last.num) !== String(entry.num)) {
+        list.push({ hour: entry.hour, num: String(entry.num) });
+      }
+      return list.slice(-6);
+    }
+
+    // Respaldo estadístico local solo si el documento de Firebase aún no incluye "projection" del cerebro
+    function getTerminalDigit(numStr) {
+      if (numStr === '00') return 0;
+      const n = parseInt(numStr, 10) || 0;
+      return n % 10;
+    }
+
+    function computeDatePyramid(dateObj = new Date()) {
+      const dd = String(dateObj.getDate()).padStart(2, '0');
+      const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const yyyy = String(dateObj.getFullYear());
+      let row = `${dd}${mm}${yyyy}`.split('').map(Number);
+
+      while (row.length > 2) {
+        const nextRow = [];
+        for (let i = 0; i < row.length - 1; i++) {
+          nextRow.push((row[i] + row[i + 1]) % 10);
+        }
+        row = nextRow;
+      }
+      const base = row[0] ?? 0;
+      const vertex = ((row[0] ?? 0) + (row[1] ?? 0)) % 10;
+      return { vertex, base };
+    }
+
+    function computeStatisticalProjection(sorteoKey, lastNum, nextHour, history = []) {
+      const lastItem = getAnimalByNum(lastNum);
+      const recentNums = (history || []).map(h => String(h.num));
+      if (!recentNums.includes(lastItem.num)) recentNums.push(lastItem.num);
+      const excludeSet = new Set(recentNums.slice(-3));
+
+      const { vertex, base } = computeDatePyramid(new Date());
+      const hourIdx = Math.max(0, DRAW_HOURS.indexOf(nextHour));
+
+      const vertexPool = ANIMALITOS_CATALOG.filter(
+        a => getTerminalDigit(a.num) === vertex && !excludeSet.has(a.num)
+      );
+      const primary = vertexPool.length
+        ? vertexPool[(hourIdx + (sorteoKey === 'lotto_activo' ? 0 : 1)) % vertexPool.length]
+        : getAnimalByNum(String((vertex + 10) % 37));
+      excludeSet.add(primary.num);
+
+      const backup1 = ANIMALITOS_CATALOG.find(
+        a => !excludeSet.has(a.num) && getTerminalDigit(a.num) === base
+      ) || ANIMALITOS_CATALOG.find(a => !excludeSet.has(a.num)) || ANIMALITOS_CATALOG[2];
+      excludeSet.add(backup1.num);
+
+      const backup2 = (!recentNums.includes('13') && !excludeSet.has('13'))
+        ? getAnimalByNum('13')
+        : (ANIMALITOS_CATALOG.find(a => !excludeSet.has(a.num)) || ANIMALITOS_CATALOG[13]);
+
       return {
-        key,
-        title,
-        icon,
-        accent,
-        dateStamp: todayStamp,
-        lastHour: '',
-        nextHour: DRAW_HOURS[0],
-        lastNum: '0',
-        drawId: `${todayStamp}_${DRAW_HOURS[0]}`,
-        history: [],
-        hits: [],
-        projection: null
+        primary,
+        backups: [backup1, backup2],
+        reason: `Tendencia calculada para ${nextHour} a partir de ${lastItem.num} (${lastItem.name}).`
       };
     }
 
-    function ensureDailyResetIfNeeded() {
-      const todayStamp = getTodayStamp();
-      let didReset = false;
-
-      if (radarState.lotto_activo.dateStamp !== todayStamp) {
-        radarState.lotto_activo = createEmptyDrawForToday('lotto_activo', 'LOTTO ACTIVO', '🦁', 'amber', todayStamp);
-        didReset = true;
+    function resolveProjectionForDraw(draw) {
+      if (draw && draw.projection && draw.projection.primary) {
+        const primary = getAnimalByNum(draw.projection.primary.num ?? draw.projection.primary);
+        const rawBackups = Array.isArray(draw.projection.backups) ? draw.projection.backups : [];
+        const backups = [0, 1].map(idx => {
+          const item = rawBackups[idx];
+          return getAnimalByNum(item && typeof item === 'object' ? item.num : item);
+        });
+        const reason = draw.projection.reason || `Proyección sincronizada para el bloque de las ${draw.nextHour}.`;
+        return { primary, backups, reason };
       }
-      if (radarState.la_granjita.dateStamp !== todayStamp) {
-        radarState.la_granjita = createEmptyDrawForToday('la_granjita', 'LA GRANJITA', '🐔', 'emerald', todayStamp);
-        didReset = true;
-      }
-
-      if (didReset) {
-        safeSetStorage(LOCAL_STATE_KEY, JSON.stringify(radarState));
-      }
-      return didReset;
+      return computeStatisticalProjection(draw.key, draw.lastNum, draw.nextHour, draw.history);
     }
 
-    // Lee exclusivamente los 3 animalitos con mayor probabilidad calculados por el Cerebro en Firestore
-    function getBrainTop3ForDisplay(draw) {
-      const proj = draw && draw.projection;
-      if (!proj || !proj.primary || !Array.isArray(proj.backups) || proj.backups.length < 2) {
-        return null;
+    function evaluateHitForNewResult(draw, incomingHour, incomingNum) {
+      const normalizedNum = String(incomingNum).trim();
+      const prevProjection = resolveProjectionForDraw({
+        ...draw,
+        nextHour: incomingHour
+      });
+
+      let hitType = null;
+      if (prevProjection.primary && String(prevProjection.primary.num) === normalizedNum) {
+        hitType = 'PRINCIPAL';
+      } else if (Array.isArray(prevProjection.backups)) {
+        const matchedIdx = prevProjection.backups.findIndex(b => b && String(b.num) === normalizedNum);
+        if (matchedIdx !== -1) {
+          hitType = `RESPALDO #${matchedIdx + 1}`;
+        }
       }
-      const normalizeItem = (raw) => {
-        const base = getAnimalByNum(raw.num);
-        return {
-          ...base,
-          familia: raw.familia || base.sector
-        };
+
+      if (!hitType) return null;
+
+      const existingHits = Array.isArray(draw.hits) ? draw.hits : [];
+      const hitId = `${getTodayStamp()}_${incomingHour}_${normalizedNum}`;
+      if (existingHits.some(h => h.id === hitId)) return null;
+
+      const animal = getAnimalByNum(normalizedNum);
+      const hitRecord = {
+        id: hitId,
+        hour: incomingHour,
+        num: animal.num,
+        name: animal.name,
+        emoji: animal.emoji,
+        type: hitType
       };
-      return {
-        primary: normalizeItem(proj.primary),
-        backups: proj.backups.slice(0, 2).map(normalizeItem),
-        reason: proj.reason || 'Análisis estadístico generado por el Cerebro.'
-      };
+
+      draw.hits = [hitRecord, ...existingHits].slice(0, 8);
+      return hitRecord;
     }
 
     let db = null;
     let cloudDocRef = null;
     let isCloudReady = false;
-    let isSyncingExternal = false;
 
-    async function syncExternalSourceNow(silent = false) {
-      if (isSyncingExternal) return;
-      isSyncingExternal = true;
+    function applyRemoteDrawData(targetDraw, incoming) {
+      if (!incoming || typeof incoming !== 'object') return false;
+      const prevDrawId = targetDraw.drawId;
+      const nextHour = incoming.nextHour || (incoming.lastHour ? getNextHourLabel(incoming.lastHour) : targetDraw.nextHour);
+      const drawId = incoming.drawId || `${getTodayStamp()}_${nextHour}`;
 
-      try {
-        ensureDailyResetIfNeeded();
-        const todayStamp = getTodayStamp();
+      Object.assign(targetDraw, {
+        lastHour: incoming.lastHour ?? targetDraw.lastHour,
+        nextHour,
+        lastNum: incoming.lastNum !== undefined ? String(incoming.lastNum) : targetDraw.lastNum,
+        drawId,
+        history: Array.isArray(incoming.history) && incoming.history.length ? incoming.history : targetDraw.history,
+        hits: Array.isArray(incoming.hits) ? incoming.hits : targetDraw.hits,
+        projection: incoming.projection ?? targetDraw.projection ?? null
+      });
 
-        if (isCloudReady && cloudDocRef) {
-          const snap = await getDoc(cloudDocRef);
-          if (snap.exists()) {
-            const data = snap.data();
-            if (data && data.lotto_activo && data.la_granjita && data.lotto_activo.dateStamp === todayStamp && data.la_granjita.dateStamp === todayStamp) {
-              radarState.lotto_activo = {
-                ...radarState.lotto_activo,
-                ...data.lotto_activo,
-                history: sortHistoryChronologically(data.lotto_activo.history || []),
-                hits: data.lotto_activo.hits || [],
-                projection: data.lotto_activo.projection || null
-              };
-              radarState.la_granjita = {
-                ...radarState.la_granjita,
-                ...data.la_granjita,
-                history: sortHistoryChronologically(data.la_granjita.history || []),
-                hits: data.la_granjita.hits || [],
-                projection: data.la_granjita.projection || null
-              };
-              safeSetStorage(LOCAL_STATE_KEY, JSON.stringify(radarState));
-              renderAll();
-              if (!silent) showToast('🧠 Sincronizado con el Cerebro en vivo');
-              return;
-            }
-          }
-        }
-
-        renderAll();
-        if (!silent) showToast('⏳ Esperando actualización del Cerebro...');
-      } catch (e) {
-        if (!silent) {
-          renderAll();
-          showToast('📡 Radar operando en modo lectura local');
-        }
-      } finally {
-        isSyncingExternal = false;
-      }
+      return prevDrawId !== targetDraw.drawId;
     }
 
     async function initCloudSync() {
-      const todayStamp = getTodayStamp();
+      cleanupStaleUnlocks();
+
       const savedLocal = safeGetStorage(LOCAL_STATE_KEY);
       if (savedLocal) {
         try {
           const parsedLocal = JSON.parse(savedLocal);
-          if (parsedLocal && parsedLocal.lotto_activo && parsedLocal.la_granjita) {
-            radarState.lotto_activo = parsedLocal.lotto_activo.dateStamp === todayStamp
-              ? {
-                  ...radarState.lotto_activo,
-                  ...parsedLocal.lotto_activo,
-                  history: sortHistoryChronologically(parsedLocal.lotto_activo.history || []),
-                  hits: parsedLocal.lotto_activo.hits || [],
-                  projection: parsedLocal.lotto_activo.projection || null
-                }
-              : createEmptyDrawForToday('lotto_activo', 'LOTTO ACTIVO', '🦁', 'amber', todayStamp);
-            radarState.la_granjita = parsedLocal.la_granjita.dateStamp === todayStamp
-              ? {
-                  ...radarState.la_granjita,
-                  ...parsedLocal.la_granjita,
-                  history: sortHistoryChronologically(parsedLocal.la_granjita.history || []),
-                  hits: parsedLocal.la_granjita.hits || [],
-                  projection: parsedLocal.la_granjita.projection || null
-                }
-              : createEmptyDrawForToday('la_granjita', 'LA GRANJITA', '🐔', 'emerald', todayStamp);
+          if (parsedLocal) {
+            applyRemoteDrawData(radarState.lotto_activo, parsedLocal.lotto_activo);
+            applyRemoteDrawData(radarState.la_granjita, parsedLocal.la_granjita);
           }
         } catch (e) {}
       }
@@ -763,7 +551,11 @@
         db = getFirestore(app);
 
         try {
-          await signInAnonymously(auth);
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
         } catch (authErr) {}
 
         isCloudReady = true;
@@ -776,32 +568,21 @@
           (snap) => {
             if (snap.exists()) {
               const data = snap.data();
-              const currentDay = getTodayStamp();
-              if (data && data.lotto_activo && data.la_granjita) {
-                radarState.lotto_activo = data.lotto_activo.dateStamp === currentDay
-                  ? {
-                      ...radarState.lotto_activo,
-                      ...data.lotto_activo,
-                      history: sortHistoryChronologically(data.lotto_activo.history || []),
-                      hits: data.lotto_activo.hits || [],
-                      projection: data.lotto_activo.projection || null
-                    }
-                  : createEmptyDrawForToday('lotto_activo', 'LOTTO ACTIVO', '🦁', 'amber', currentDay);
+              const changedLA = applyRemoteDrawData(radarState.lotto_activo, data.lotto_activo);
+              const changedLG = applyRemoteDrawData(radarState.la_granjita, data.la_granjita);
 
-                radarState.la_granjita = data.la_granjita.dateStamp === currentDay
-                  ? {
-                      ...radarState.la_granjita,
-                      ...data.la_granjita,
-                      history: sortHistoryChronologically(data.la_granjita.history || []),
-                      hits: data.la_granjita.hits || [],
-                      projection: data.la_granjita.projection || null
-                    }
-                  : createEmptyDrawForToday('la_granjita', 'LA GRANJITA', '🐔', 'emerald', currentDay);
+              safeSetStorage(LOCAL_STATE_KEY, JSON.stringify(radarState));
+              updateCloudBadge('☁️ En Vivo (Sincronizado)');
+              renderAll();
 
-                safeSetStorage(LOCAL_STATE_KEY, JSON.stringify(radarState));
-                updateCloudBadge('🧠 Cerebro Conectado');
-                renderAll();
+              if (changedLA) {
+                showToast(`⚡ LOTTO ACTIVO actualizado (${radarState.lotto_activo.lastHour}: ${radarState.lotto_activo.lastNum})`);
               }
+              if (changedLG) {
+                showToast(`⚡ LA GRANJITA actualizada (${radarState.la_granjita.lastHour}: ${radarState.la_granjita.lastNum})`);
+              }
+            } else {
+              saveRadarState();
             }
           },
           () => {
@@ -831,14 +612,9 @@
       if (el) el.textContent = text;
     }
 
-    function renderAll() {
-      renderDrawCards();
-      const panel = document.getElementById('operator-panel');
-      if (panel && !panel.classList.contains('hidden')) {
-        populateOperatorControls();
-      }
-    }
-
+    // =========================================================================
+    // RENDERIZADO DE TARJETAS INDEPENDIENTES POR SORTEO Y SECCIÓN DE ACIERTOS
+    // =========================================================================
     function renderDrawCards() {
       const container = document.getElementById('draws-grid');
       if (!container) return;
@@ -846,25 +622,10 @@
       const draws = [radarState.lotto_activo, radarState.la_granjita];
 
       container.innerHTML = draws.map(draw => {
-        const sortedHistory = sortHistoryChronologically(draw.history || []);
-        const hasResult = Boolean(draw.lastHour) || sortedHistory.length > 0;
-        const latestEntry = sortedHistory.length > 0 ? sortedHistory[sortedHistory.length - 1] : null;
-        const effectiveLastHour = draw.lastHour || (latestEntry ? latestEntry.hour : '');
-        const effectiveLastNum = draw.lastHour ? draw.lastNum : (latestEntry ? latestEntry.num : '0');
-        const effectiveNextHour = draw.nextHour || (effectiveLastHour ? getNextHourLabel(effectiveLastHour) : DRAW_HOURS[0]);
-
-        const lastAnimal = getAnimalByNum(effectiveLastNum);
-        const top3Data = getBrainTop3ForDisplay(draw);
-        const unlocked = isProjectionUnlocked(draw.key, `${getTodayStamp()}_${effectiveNextHour}`);
-        const drawHits = Array.isArray(draw.hits) ? draw.hits : [];
-        const hitHoursSet = new Set(drawHits.map(h => normalizeHourLabel(h.hour)));
-
-        const projectedDrawsCount = Math.max(0, sortedHistory.length - 1);
-        const hitsCount = drawHits.length;
-        const effectivenessPct = projectedDrawsCount > 0
-          ? Math.min(100, Math.round((hitsCount / projectedDrawsCount) * 100))
-          : 0;
-        const latestHit = drawHits[0] || null;
+        const lastAnimal = getAnimalByNum(draw.lastNum);
+        const projection = resolveProjectionForDraw(draw);
+        const unlocked = isProjectionUnlocked(draw.key, draw.drawId);
+        const hitsList = Array.isArray(draw.hits) ? draw.hits : [];
 
         const isAmber = draw.accent === 'amber';
         const borderAccent = isAmber ? 'border-amber-500/40' : 'border-emerald-500/40';
@@ -877,127 +638,103 @@
           ? 'bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-amber-500/25'
           : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-emerald-500/25';
 
-        const historyBadges = sortedHistory.map(h => {
+        const historyBadges = (draw.history || []).slice(-4).map(h => {
           const item = getAnimalByNum(h.num);
-          const isHitItem = Boolean(h.isHit || hitHoursSet.has(normalizeHourLabel(h.hour)));
-          const badgeClasses = isHitItem
-            ? 'bg-emerald-950/80 border-emerald-500 text-emerald-200 ring-1 ring-emerald-400/50 shadow-sm shadow-emerald-500/20'
-            : 'bg-obsidian border-slate-800 text-slate-300';
-          const hourClasses = isHitItem ? 'text-emerald-300 font-bold' : 'text-slate-400';
-          const numClasses = isHitItem ? 'text-emerald-300 font-extrabold' : 'text-white font-bold';
-          const nameClasses = isHitItem ? 'text-emerald-100 font-semibold' : 'text-slate-300';
-
           return `
-            <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[11px] transition ${badgeClasses}">
-              <span class="font-mono ${hourClasses}">${h.hour}:</span>
+            <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-obsidian border border-slate-800 text-[11px]">
+              <span class="font-mono text-slate-400">${h.hour}:</span>
               <span>${item.emoji}</span>
-              <span class="font-mono ${numClasses}">${item.num}</span>
-              <span class="${nameClasses} hidden sm:inline">${item.name}</span>
-              ${isHitItem ? '<span class="px-1 py-0.2 rounded bg-emerald-500/25 text-emerald-300 text-[9px] font-black">✓ ACIERTO</span>' : ''}
+              <span class="font-mono font-bold text-white">${item.num}</span>
+              <span class="text-slate-300 hidden sm:inline">${item.name}</span>
             </div>
           `;
         }).join('');
 
-        const hitsSectionHTML = drawHits.length > 0
+        const hitsSectionHTML = hitsList.length > 0
           ? `
-            <div class="bg-emerald-950/30 border border-emerald-500/35 rounded-xl p-3 space-y-2.5">
-              <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="bg-emerald-950/25 border border-emerald-500/35 rounded-2xl p-3 space-y-2">
+              <div class="flex items-center justify-between">
                 <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
-                  <span>🎯</span> <span>Aciertos Verificados (${hitsCount}/${projectedDrawsCount || hitsCount})</span>
+                  <span>🎯</span>
+                  <span>Aciertos de Proyección Registrados</span>
                 </span>
-                <div class="flex items-center gap-2">
-                  <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-[10px] font-mono font-extrabold text-emerald-300">
-                    🔥 Efectividad: ${effectivenessPct}%
-                  </span>
-                  ${latestHit ? `
-                    <button onclick="shareHitOnTelegram('${draw.title}', '${latestHit.hour}', '${latestHit.num}', '${latestHit.name}')" class="px-2.5 py-0.5 rounded-full bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-[10px] font-bold text-sky-300 transition flex items-center gap-1">
-                      <span>📲</span> <span>Compartir</span>
-                    </button>
-                  ` : ''}
-                </div>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 font-mono text-[10px] font-extrabold text-emerald-300">
+                  ${hitsList.length} ${hitsList.length === 1 ? 'ACIERTO' : 'ACIERTOS'}
+                </span>
               </div>
               <div class="flex flex-wrap gap-1.5">
-                ${drawHits.slice(0, 6).map(hit => {
-                  const hitItem = getAnimalByNum(hit.num);
+                ${hitsList.map(hit => {
+                  const item = getAnimalByNum(hit.num);
                   return `
-                  <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-950/80 border border-emerald-500/60 text-[11px]">
-                    <span class="font-mono text-emerald-300 font-bold">${hit.hour}</span>
-                    ${renderAnimalVisual(hitItem, 'w-5 h-5', 'text-xs')}
-                    <span class="font-mono font-extrabold text-emerald-200">${hit.num}</span>
-                    <span class="text-emerald-100 font-semibold">${hit.name}</span>
-                    <span class="px-1.5 py-0.2 rounded bg-emerald-500/25 text-emerald-300 text-[9px] font-bold">${hit.type}</span>
-                  </div>
-                `;
+                    <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-obsidian/90 border border-emerald-500/30 text-[11px]">
+                      <span class="font-mono text-emerald-300 font-bold">${hit.hour}</span>
+                      <span>${item.emoji}</span>
+                      <span class="font-mono font-extrabold text-white">#${item.num}</span>
+                      <span class="text-slate-200 font-semibold">${item.name}</span>
+                      <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono text-[9px] font-bold">${hit.type}</span>
+                    </div>
+                  `;
                 }).join('')}
               </div>
             </div>
           `
           : '';
 
-        let projectionSectionHTML = '';
-        if (!top3Data) {
-          projectionSectionHTML = `
-            <div class="bg-obsidian border border-slate-800 rounded-2xl p-4 text-center space-y-1.5">
-              <div class="text-2xl">🧠</div>
-              <p class="text-xs font-extrabold text-slate-200">Sincronizando cálculo del Cerebro...</p>
-              <p class="text-[11px] text-slate-400">Esperando lectura de cinta para el bloque de las <strong class="text-slate-200">${effectiveNextHour}</strong>.</p>
-            </div>
-          `;
-        } else if (unlocked) {
-          projectionSectionHTML = `
+        const projectionSectionHTML = unlocked
+          ? `
             <div class="bg-obsidian border ${borderAccent} rounded-2xl p-4 space-y-3 transition-all">
               <div class="flex items-center justify-between">
                 <div class="flex items-center gap-1.5">
-                  <span class="text-xs">🧠</span>
+                  <span class="text-xs">🔓</span>
                   <span class="text-[11px] font-extrabold uppercase tracking-wider ${titleColor}">
-                    Top 3 Probables • ${effectiveNextHour}
+                    Proyección Tendencia • ${draw.nextHour}
                   </span>
                 </div>
                 <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 font-mono text-[10px] font-extrabold text-emerald-300">
-                  CEREBRO ACTIVO
+                  ACTIVA
                 </span>
               </div>
 
               <div class="flex items-center justify-between bg-panel border border-slate-800 rounded-xl p-3">
                 <div class="flex items-center gap-3">
-                  ${renderAnimalVisual(top3Data.primary, 'w-14 h-14', 'text-3xl')}
+                  <div class="w-12 h-12 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center text-3xl shadow-inner">
+                    ${projection.primary.emoji}
+                  </div>
                   <div>
-                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">#1 Mayor Probabilidad</div>
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Tendencia Principal</div>
                     <div class="font-extrabold text-base sm:text-lg text-white">
-                      <span class="font-mono ${titleColor}">#${top3Data.primary.num}</span> • ${top3Data.primary.name}
+                      <span class="font-mono ${titleColor}">#${projection.primary.num}</span> • ${projection.primary.name}
                     </div>
-                    <div class="text-[11px] text-slate-400">Familia: ${top3Data.primary.familia}</div>
+                    <div class="text-[11px] text-slate-400">Sector: ${projection.primary.sector}</div>
                   </div>
                 </div>
               </div>
 
               <div class="grid grid-cols-2 gap-2">
-                ${top3Data.backups.map((b, i) => `
-                  <div class="bg-panel/80 border border-slate-800/90 rounded-xl px-3 py-2 flex items-center gap-2.5">
-                    ${renderAnimalVisual(b, 'w-10 h-10', 'text-xl')}
+                ${projection.backups.map((b, i) => `
+                  <div class="bg-panel/80 border border-slate-800/90 rounded-xl px-3 py-2 flex items-center gap-2">
+                    <span class="text-xl">${b.emoji}</span>
                     <div>
-                      <div class="text-[9px] uppercase font-bold text-slate-400">#${i + 2} Mayor Probabilidad</div>
+                      <div class="text-[9px] uppercase font-bold text-slate-400">Respaldo #${i + 1}</div>
                       <div class="text-xs font-extrabold text-slate-100">
                         <span class="font-mono ${titleColor}">${b.num}</span> ${b.name}
                       </div>
-                      <div class="text-[10px] text-slate-400 truncate max-w-[110px]">${b.familia}</div>
                     </div>
                   </div>
                 `).join('')}
               </div>
 
               <p class="text-[11px] text-slate-300 bg-slate-900/70 border border-slate-800 rounded-xl px-3 py-2 leading-relaxed">
-                🧠 <strong>Lectura del Cerebro:</strong> ${top3Data.reason}
+                📈 <strong>Análisis:</strong> ${projection.reason}
               </p>
             </div>
-          `;
-        } else {
-          projectionSectionHTML = `
+          `
+          : `
             <div class="relative bg-obsidian border border-slate-800 rounded-2xl p-4 overflow-hidden">
               <div class="select-none blur-[6px] opacity-35 pointer-events-none space-y-3" aria-hidden="true">
                 <div class="flex justify-between">
-                  <span class="text-xs font-bold">TOP 3 PROBABLES ${effectiveNextHour}</span>
-                  <span class="text-xs font-mono">CEREBRO ACTIVO</span>
+                  <span class="text-xs font-bold">PROYECCIÓN ESTADÍSTICA ${draw.nextHour}</span>
+                  <span class="text-xs font-mono">ACTIVA</span>
                 </div>
                 <div class="h-14 bg-slate-800 rounded-xl"></div>
                 <div class="grid grid-cols-2 gap-2">
@@ -1012,65 +749,60 @@
                 </div>
                 <div>
                   <h4 class="font-extrabold text-xs sm:text-sm text-white">
-                    Top 3 Probables de <span class="${titleColor}">${effectiveNextHour}</span> Listos
+                    Proyección de <span class="${titleColor}">${draw.nextHour}</span> Lista
                   </h4>
                   <p class="text-[11px] text-slate-400 max-w-xs mx-auto mt-0.5">
-                    Cálculo real del Cerebro generado para las <strong class="text-slate-200">${effectiveNextHour}</strong>. Desbloquea gratis viendo un breve anuncio.
+                    Cálculo generado tras el resultado <strong class="text-slate-200">${lastAnimal.num} (${lastAnimal.name})</strong>. Desbloquea gratis viendo un breve anuncio.
                   </p>
                 </div>
                 <button onclick="openAdUnlockModal('${draw.key}')" class="px-4 py-2.5 rounded-xl font-extrabold text-xs shadow-lg transition flex items-center gap-2 ${ctaBtnStyle}">
                   <span>📺</span>
-                  <span>Ver Anuncio y Desbloquear (${effectiveNextHour})</span>
+                  <span>Ver Anuncio y Desbloquear (${draw.nextHour})</span>
                 </button>
               </div>
             </div>
           `;
-        }
 
         return `
           <article class="bg-panel border ${borderAccent} rounded-2xl overflow-hidden shadow-xl flex flex-col justify-between">
             <div class="bg-gradient-to-r ${headerBg} px-4 py-3.5 border-b border-slate-800 flex items-center justify-between gap-2">
-              <div class="flex items-center gap-3">
-                ${getSortLogoSVG(draw.key, 'w-12 h-12')}
+              <div class="flex items-center gap-2.5">
+                <span class="text-2xl">${draw.icon}</span>
                 <div>
                   <h2 class="font-black text-base tracking-wide ${titleColor}">${draw.title}</h2>
-                  <p class="text-[11px] text-slate-400">Último sorteo: <strong class="font-mono text-slate-200">${effectiveLastHour || 'Esperando sorteo...'}</strong></p>
+                  <p class="text-[11px] text-slate-400">Último sorteo: <strong class="font-mono text-slate-200">${draw.lastHour}</strong></p>
                 </div>
               </div>
-              <span class="px-2.5 py-1 rounded-full border text-[10px] font-mono font-bold ${badgeStyle}">
-                Sig: ${effectiveNextHour}
-              </span>
+              <div class="flex items-center gap-1.5">
+                ${hitsList.length > 0 ? `<span class="px-2 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-[10px] font-mono font-extrabold text-emerald-300">🎯 ${hitsList.length}</span>` : ''}
+                <span class="px-2.5 py-1 rounded-full border text-[10px] font-mono font-bold ${badgeStyle}">
+                  Sig: ${draw.nextHour}
+                </span>
+              </div>
             </div>
 
             <div class="p-4 space-y-4">
               <div class="bg-obsidian/90 border border-slate-800/90 rounded-2xl p-3.5 flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3.5">
-                  ${hasResult
-                    ? renderAnimalVisual(lastAnimal, 'w-16 h-16', 'text-4xl')
-                    : `<div class="w-16 h-16 rounded-full bg-gradient-to-br from-slate-800 to-slate-950 border border-slate-700 flex items-center justify-center text-4xl shadow-md shrink-0">⏳</div>`}
+                  <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-slate-800 to-slate-950 border border-slate-700 flex items-center justify-center text-4xl shadow-md shrink-0">
+                    ${lastAnimal.emoji}
+                  </div>
                   <div>
                     <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                      ${hasResult ? `Resultado Oficial • ${effectiveLastHour}` : 'Esperando primer resultado del día'}
+                      Resultado Oficial • ${draw.lastHour}
                     </div>
                     <div class="font-black text-xl sm:text-2xl text-white tracking-tight mt-0.5">
-                      ${hasResult
-                        ? `<span class="font-mono ${titleColor}">${lastAnimal.num}</span> — ${lastAnimal.name}`
-                        : `<span class="text-slate-400 text-base">Sincronizando...</span>`}
+                      <span class="font-mono ${titleColor}">${lastAnimal.num}</span> — ${lastAnimal.name}
                     </div>
-                    <div class="text-[11px] text-slate-400">${hasResult ? `Categoría: ${lastAnimal.sector}` : 'Esperando sorteo oficial'}</div>
+                    <div class="text-[11px] text-slate-400">Categoría: ${lastAnimal.sector}</div>
                   </div>
                 </div>
               </div>
 
-              ${historyBadges ? `
-                <div class="space-y-1.5">
-                  <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                    <span>Secuencia Reciente (08:00 AM - 07:00 PM):</span>
-                    <span class="text-emerald-400/90 normal-case font-medium">Verde = Acierto</span>
-                  </div>
-                  <div class="flex flex-wrap gap-1.5">${historyBadges}</div>
-                </div>
-              ` : ''}
+              <div class="space-y-1.5">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Secuencia Reciente:</div>
+                <div class="flex flex-wrap gap-1.5">${historyBadges}</div>
+              </div>
 
               ${hitsSectionHTML}
 
@@ -1081,113 +813,84 @@
       }).join('');
     }
 
+    // =========================================================================
+    // REWARDED POPUP AL ENTRAR A LA PÁGINA
+    // =========================================================================
+    function triggerEntryRewardedPopup() {
+      if (typeof window.show_10088762 !== 'function') return;
+
+      try {
+        window.show_10088762('pop').then(() => {
+          // Usuario vio el anuncio hasta el final o cerró en formato intersticial
+        }).catch(() => {
+          // Error al reproducir el anuncio: no interrumpir la experiencia
+        });
+      } catch (e) {}
+    }
+
     let activeUnlockTargetKey = null;
     let adTimerInterval = null;
 
-    function triggerRewardedAdFlow() {
-      const confirmBtn = document.getElementById('ad-confirm-btn');
-      const retryBtn = document.getElementById('ad-retry-btn');
-      const warningBox = document.getElementById('ad-warning-box');
-      const countdownEl = document.getElementById('ad-countdown-text');
-      const statusLabel = document.getElementById('ad-status-label');
-      const progressBar = document.getElementById('ad-progress-bar');
-
-      if (warningBox) warningBox.classList.add('hidden');
-      if (retryBtn) retryBtn.classList.add('hidden');
-      if (adTimerInterval) {
-        clearInterval(adTimerInterval);
-        adTimerInterval = null;
-      }
-
-      const hasMonetagSdk = typeof window.show_10088762 === 'function';
-
-      if (hasMonetagSdk) {
-        if (statusLabel) statusLabel.textContent = 'Mostrando anuncio patrocinado...';
-        if (countdownEl) countdownEl.textContent = 'En curso';
-        if (progressBar) progressBar.style.width = '55%';
-        if (confirmBtn) {
-          confirmBtn.disabled = true;
-          confirmBtn.className = 'px-5 py-2.5 rounded-xl bg-slate-700 text-slate-400 font-extrabold text-xs transition cursor-not-allowed';
-          confirmBtn.textContent = '⏳ Viendo anuncio...';
-        }
-
-        try {
-          window.show_10088762()
-            .then(() => {
-              if (progressBar) progressBar.style.width = '100%';
-              if (countdownEl) countdownEl.textContent = '¡Verificado!';
-              completeAdUnlock();
-            })
-            .catch(() => {
-              if (progressBar) progressBar.style.width = '0%';
-              if (countdownEl) countdownEl.textContent = 'Incompleto';
-              if (statusLabel) statusLabel.textContent = 'Anuncio cerrado antes de terminar';
-              if (warningBox) warningBox.classList.remove('hidden');
-              if (retryBtn) retryBtn.classList.remove('hidden');
-              if (confirmBtn) {
-                confirmBtn.disabled = true;
-                confirmBtn.textContent = '🔒 Bloqueado';
-              }
-            });
-          return;
-        } catch (e) {}
-      }
-
-      const totalSeconds = CONFIG_PRODUCCION.webAdDurationSeconds || 5;
-      let secondsLeft = totalSeconds;
-      if (statusLabel) statusLabel.textContent = 'Verificando visualización patrocinada...';
-      if (countdownEl) countdownEl.textContent = `${secondsLeft}s`;
-      if (progressBar) progressBar.style.width = '0%';
-      if (confirmBtn) {
-        confirmBtn.disabled = true;
-        confirmBtn.className = 'px-5 py-2.5 rounded-xl bg-slate-700 text-slate-400 font-extrabold text-xs transition cursor-not-allowed';
-        confirmBtn.textContent = `⏳ Espera ${secondsLeft}s...`;
-      }
-
-      adTimerInterval = setInterval(() => {
-        secondsLeft -= 1;
-        const pct = Math.min(100, ((totalSeconds - secondsLeft) / totalSeconds) * 100);
-        if (progressBar) progressBar.style.width = `${pct}%`;
-
-        if (secondsLeft > 0) {
-          if (countdownEl) countdownEl.textContent = `${secondsLeft}s`;
-          if (confirmBtn) confirmBtn.textContent = `⏳ Espera ${secondsLeft}s...`;
-        } else {
-          clearInterval(adTimerInterval);
-          adTimerInterval = null;
-          if (countdownEl) countdownEl.textContent = '¡Listo!';
-          if (confirmBtn) {
-            confirmBtn.disabled = false;
-            confirmBtn.className = 'px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs shadow-lg shadow-emerald-500/25 transition cursor-pointer';
-            confirmBtn.textContent = '🔓 Ver Proyección Ahora';
-          }
-        }
-      }, 1000);
-    }
-
-    function openAdUnlockModal(sorteoKey) {
+    async function openAdUnlockModal(sorteoKey) {
       const draw = radarState[sorteoKey];
       if (!draw) return;
 
       activeUnlockTargetKey = sorteoKey;
-      const effectiveNextHour = draw.lastHour ? getNextHourLabel(draw.lastHour) : (draw.nextHour || DRAW_HOURS[0]);
+
+      const sponsorLink = document.getElementById('ad-sponsor-link');
+      if (sponsorLink && CONFIG_PRODUCCION.monetagDirectLink) {
+        sponsorLink.href = CONFIG_PRODUCCION.monetagDirectLink;
+      }
+
+      if (CONFIG_PRODUCCION.adsgramBlockId && window.Adsgram) {
+        try {
+          const AdController = window.Adsgram.init({ blockId: String(CONFIG_PRODUCCION.adsgramBlockId) });
+          await AdController.show();
+          completeAdUnlock();
+          return;
+        } catch (adsErr) {}
+      }
 
       const modal = document.getElementById('ad-unlock-modal');
       const titleEl = document.getElementById('ad-modal-title');
       const badgeEl = document.getElementById('ad-modal-badge');
       const targetLabel = document.getElementById('ad-modal-target-label');
+      const confirmBtn = document.getElementById('ad-confirm-btn');
+      const countdownEl = document.getElementById('ad-countdown-text');
+      const progressBar = document.getElementById('ad-progress-bar');
 
-      if (badgeEl) badgeEl.textContent = `${draw.title} • Bloque ${effectiveNextHour}`;
-      if (titleEl) titleEl.textContent = `Desbloquear Proyección ${effectiveNextHour}`;
-      if (targetLabel) targetLabel.textContent = `${draw.title} (${effectiveNextHour})`;
+      badgeEl.textContent = `${draw.title} • Bloque ${draw.nextHour}`;
+      titleEl.textContent = `Desbloquear Proyección ${draw.nextHour}`;
+      targetLabel.textContent = `${draw.title} (${draw.nextHour})`;
 
-      modal?.classList.remove('hidden');
-      triggerRewardedAdFlow();
-    }
+      const totalSeconds = CONFIG_PRODUCCION.webAdDurationSeconds || 5;
+      let secondsLeft = totalSeconds;
+      countdownEl.textContent = `${secondsLeft}s`;
+      progressBar.style.width = '0%';
+      confirmBtn.disabled = true;
+      confirmBtn.className = 'px-5 py-2.5 rounded-xl bg-slate-700 text-slate-400 font-extrabold text-xs transition cursor-not-allowed';
+      confirmBtn.textContent = `⏳ Espera ${secondsLeft}s...`;
 
-    function retryRewardedAd() {
-      if (!activeUnlockTargetKey) return;
-      triggerRewardedAdFlow();
+      modal.classList.remove('hidden');
+
+      if (adTimerInterval) clearInterval(adTimerInterval);
+      adTimerInterval = setInterval(() => {
+        secondsLeft -= 1;
+        const pct = Math.min(100, ((totalSeconds - secondsLeft) / totalSeconds) * 100);
+        progressBar.style.width = `${pct}%`;
+
+        if (secondsLeft > 0) {
+          countdownEl.textContent = `${secondsLeft}s`;
+          confirmBtn.textContent = `⏳ Espera ${secondsLeft}s...`;
+        } else {
+          clearInterval(adTimerInterval);
+          adTimerInterval = null;
+          countdownEl.textContent = '¡Listo!';
+          confirmBtn.disabled = false;
+          confirmBtn.className = 'px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs shadow-lg shadow-emerald-500/25 transition cursor-pointer';
+          confirmBtn.textContent = '🔓 Ver Proyección Ahora';
+        }
+      }, 1000);
     }
 
     function closeAdModal() {
@@ -1204,21 +907,16 @@
       const draw = radarState[activeUnlockTargetKey];
       if (!draw) return;
 
-      const effectiveNextHour = draw.lastHour ? getNextHourLabel(draw.lastHour) : (draw.nextHour || DRAW_HOURS[0]);
-      setProjectionUnlocked(draw.key, `${getTodayStamp()}_${effectiveNextHour}`);
+      setProjectionUnlocked(draw.key, draw.drawId);
       closeAdModal();
       renderDrawCards();
-      showToast(`🔓 Proyección de ${draw.title} (${effectiveNextHour}) desbloqueada`);
+      showToast(`🔓 Proyección de ${draw.title} (${draw.nextHour}) desbloqueada`);
     }
 
-    function toggleOperatorPanel(forceState) {
+    function toggleOperatorPanel() {
       const panel = document.getElementById('operator-panel');
       if (!panel) return;
-      if (typeof forceState === 'boolean') {
-        panel.classList.toggle('hidden', !forceState);
-      } else {
-        panel.classList.toggle('hidden');
-      }
+      panel.classList.toggle('hidden');
       if (!panel.classList.contains('hidden')) {
         populateOperatorControls();
       }
@@ -1242,78 +940,47 @@
 
         if (hourSel) {
           hourSel.innerHTML = hourOptions;
-          hourSel.value = draw.lastHour || DRAW_HOURS[0];
+          hourSel.value = draw.nextHour;
         }
         if (numSel) {
           numSel.innerHTML = animalOptions;
-          numSel.value = normalizeAnimalNum(draw.lastNum);
+          numSel.value = draw.lastNum;
         }
         if (statusEl) {
-          statusEl.textContent = draw.lastHour ? `Último: ${draw.lastHour} (${draw.lastNum})` : 'Sin sorteo registrado';
+          statusEl.textContent = `Último: ${draw.lastHour} (${draw.lastNum})`;
         }
       });
     }
 
     async function publishDrawResult(sorteoKey) {
-      if (!isOperatorAuthorized()) {
-        showToast('🔐 Sesión expirada. Ingresa tu PIN de operador.');
-        requestOperatorAccess();
-        return;
-      }
       const prefix = sorteoKey === 'lotto_activo' ? 'la' : 'lg';
-      const newHour = normalizeHourLabel(document.getElementById(`op-hour-${prefix}`)?.value);
+      const newHour = document.getElementById(`op-hour-${prefix}`)?.value;
       const newNum = document.getElementById(`op-num-${prefix}`)?.value;
       if (!newHour || newNum === undefined) return;
 
-      ensureDailyResetIfNeeded();
-      const todayStamp = getTodayStamp();
       const draw = radarState[sorteoKey];
-      const normalizedNewNum = normalizeAnimalNum(newNum);
+      const nextHour = getNextHourLabel(newHour);
+      const newDrawId = `${getTodayStamp()}_${nextHour}`;
 
-      const activeProj = getBrainTop3ForDisplay(draw);
-      if (activeProj && normalizeHourLabel(draw.nextHour) === newHour) {
-        let hitType = null;
-        if (activeProj.primary.num === normalizedNewNum) hitType = 'PRINCIPAL';
-        else if (activeProj.backups[0]?.num === normalizedNewNum) hitType = 'RESPALDO #1';
-        else if (activeProj.backups[1]?.num === normalizedNewNum) hitType = 'RESPALDO #2';
+      const hit = evaluateHitForNewResult(draw, newHour, String(newNum));
 
-        if (hitType) {
-          const hitAnimal = getAnimalByNum(normalizedNewNum);
-          draw.hits = [
-            {
-              id: `${todayStamp}_${newHour}_${normalizedNewNum}`,
-              hour: newHour,
-              num: hitAnimal.num,
-              name: hitAnimal.name,
-              emoji: hitAnimal.emoji,
-              type: hitType
-            },
-            ...(draw.hits || []).filter(h => normalizeHourLabel(h.hour) !== newHour)
-          ].slice(0, 12);
-        }
-      }
-
-      const updatedList = sortHistoryChronologically([
-        ...(draw.history || []),
-        { hour: newHour, num: normalizedNewNum, isHit: (draw.hits || []).some(h => normalizeHourLabel(h.hour) === newHour) }
-      ]);
-      const latestItem = updatedList[updatedList.length - 1] || { hour: newHour, num: normalizedNewNum };
-      const nextHour = getNextHourLabel(latestItem.hour);
-
-      draw.dateStamp = todayStamp;
-      draw.history = updatedList;
-      draw.lastHour = latestItem.hour;
+      draw.lastHour = newHour;
       draw.nextHour = nextHour;
-      draw.lastNum = latestItem.num;
-      draw.drawId = `${todayStamp}_${nextHour}`;
-      draw.projection = null;
+      draw.lastNum = String(newNum);
+      draw.drawId = newDrawId;
+      draw.history = appendUniqueHistory(draw.history, { hour: newHour, num: String(newNum) });
+      draw.projection = computeStatisticalProjection(draw.key, draw.lastNum, draw.nextHour, draw.history);
 
       await saveRadarState();
       populateOperatorControls();
       renderDrawCards();
 
-      const animal = getAnimalByNum(normalizedNewNum);
-      showToast(`⚡ ${draw.title}: ${animal.num} (${animal.name}) guardado. El Cerebro recalculará ${nextHour}.`);
+      const animal = getAnimalByNum(newNum);
+      if (hit) {
+        showToast(`🎯 ¡ACIERTO en ${draw.title} (${newHour}): ${animal.num} ${animal.name} [${hit.type}]!`);
+      } else {
+        showToast(`⚡ ${draw.title}: ${animal.num} (${animal.name}) publicado. Candado reiniciado para ${nextHour}.`);
+      }
     }
 
     function resetAllUnlocksForTest() {
@@ -1342,32 +1009,18 @@
       setTimeout(() => {
         toast.style.opacity = '0';
         setTimeout(() => toast.remove(), 300);
-      }, 3600);
+      }, 3200);
     }
 
     function updateLiveClock() {
-      const clockEl = document.getElementById('live-clock');
-      const dateEl = document.getElementById('live-date');
+      const el = document.getElementById('live-clock');
+      if (!el) return;
       const now = new Date();
-      if (dateEl) {
-        dateEl.textContent = now.toLocaleDateString('es-VE', {
-          timeZone: 'America/Caracas',
-          day: '2-digit',
-          month: '2-digit',
-          year: 'numeric'
-        });
-      }
-      if (clockEl) {
-        clockEl.textContent = now.toLocaleTimeString('es-VE', {
-          timeZone: 'America/Caracas',
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit'
-        });
-      }
-      if (ensureDailyResetIfNeeded()) {
-        renderAll();
-      }
+      el.textContent = now.toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    }
+
+    function renderAll() {
+      renderDrawCards();
     }
 
     function initTelegramMiniApp() {
@@ -1376,128 +1029,18 @@
           const tg = window.Telegram.WebApp;
           tg.ready();
           tg.expand();
-          const tgUser = tg.initDataUnsafe?.user;
-          if (tgUser && tgUser.id) {
-            safeSetStorage('tg_subscriber_id', String(tgUser.id));
-            safeSetStorage('tg_subscriber_name', tgUser.first_name || '');
-            safeSetStorage('tg_subscriber_username', tgUser.username || '');
-            if (safeGetStorage('tg_push_enabled') === '1') {
-              registerTelegramSubscriber(tgUser, true);
-            }
-          }
         }
       } catch (e) {}
-      updatePushButtonUI();
-    }
-
-    function updatePushButtonUI() {
-      const btn = document.getElementById('btn-toggle-push');
-      const subtitle = document.getElementById('push-status-subtitle');
-      if (!btn) return;
-
-      const isEnabled = safeGetStorage('tg_push_enabled') === '1';
-      if (isEnabled) {
-        btn.className = 'w-full sm:w-auto px-4 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/50 text-emerald-300 font-extrabold text-xs transition flex items-center justify-center gap-2 shrink-0';
-        btn.innerHTML = '<span>✅ Notificaciones Activadas (Toca para silenciar)</span>';
-        if (subtitle) {
-          subtitle.textContent = 'Tus alertas están activas. El bot te avisará en los horarios programados.';
-        }
-      } else {
-        btn.className = 'w-full sm:w-auto px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs shadow-lg shadow-amber-500/20 transition flex items-center justify-center gap-2 shrink-0';
-        btn.innerHTML = '<span>🔔 Activar notificaciones push para no perderte ningún sorteo</span>';
-        if (subtitle) {
-          subtitle.textContent = 'Recibe avisos directos en tu Telegram antes de los bloques clave del día.';
-        }
-      }
-    }
-
-    async function toggleUserPushNotifications() {
-      const currentlyEnabled = safeGetStorage('tg_push_enabled') === '1';
-      const nextState = !currentlyEnabled;
-      safeSetStorage('tg_push_enabled', nextState ? '1' : '0');
-      updatePushButtonUI();
-
-      let tgUser = null;
-      try {
-        tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user || null;
-      } catch (e) {}
-
-      const storedChatId = tgUser?.id ? String(tgUser.id) : safeGetStorage('tg_subscriber_id');
-
-      if (!storedChatId) {
-        if (nextState) {
-          showToast('📲 Abre esta Mini App desde tu bot de Telegram para vincular tu chat automáticamente.');
-        } else {
-          showToast('🔕 Notificaciones desactivadas en este dispositivo.');
-        }
-        return;
-      }
-
-      const payloadUser = {
-        id: storedChatId,
-        first_name: tgUser?.first_name || safeGetStorage('tg_subscriber_name') || '',
-        username: tgUser?.username || safeGetStorage('tg_subscriber_username') || ''
-      };
-
-      await registerTelegramSubscriber(payloadUser, nextState);
-      if (nextState) {
-        showToast('🔔 ¡Listo! Notificaciones push activadas en tu Telegram.');
-      } else {
-        showToast('🔕 Notificaciones silenciadas. Puedes volver a activarlas cuando quieras.');
-      }
-    }
-
-    async function registerTelegramSubscriber(tgUser, active = true) {
-      if (!tgUser || !tgUser.id) return;
-      const chatId = String(tgUser.id);
-      safeSetStorage('tg_subscriber_id', chatId);
-
-      const trySave = async () => {
-        if (!isCloudReady || !db) return false;
-        try {
-          const subRef = doc(db, 'ojo_horus_subscribers', chatId);
-          await setDoc(subRef, {
-            chatId,
-            firstName: tgUser.first_name || '',
-            username: tgUser.username || '',
-            active: Boolean(active),
-            updatedAt: new Date().toISOString()
-          }, { merge: true });
-          return true;
-        } catch (e) {
-          return false;
-        }
-      };
-
-      if (!(await trySave())) {
-        setTimeout(() => { trySave(); }, 3500);
-      }
-    }
-
-    function registerServiceWorker() {
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./service-worker.js').catch(() => {});
-      }
     }
 
     Object.assign(window, {
-      requestOperatorAccess,
-      closePinModal,
-      verifyOperatorPin,
-      lockOperatorSession,
       toggleOperatorPanel,
       publishDrawResult,
       resetAllUnlocksForTest,
       openAdUnlockModal,
-      retryRewardedAd,
       closeAdModal,
-      completeAdUnlock,
-      syncExternalSourceNow,
-      toggleUserPushNotifications,
-      shareHitOnTelegram
+      completeAdUnlock
     });
-
-    registerServiceWorker();
 
     window.addEventListener('DOMContentLoaded', () => {
       initTelegramMiniApp();
@@ -1505,8 +1048,7 @@
       setInterval(updateLiveClock, 1000);
       renderAll();
       initCloudSync();
-      syncExternalSourceNow(true);
-      setInterval(() => syncExternalSourceNow(true), 180000);
+      setTimeout(triggerEntryRewardedPopup, 600);
     });
   </script>
 </body>
