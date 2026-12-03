@@ -176,11 +176,12 @@ def ordenar_historial(historial: list) -> list:
         if not isinstance(entry, dict) or not entry.get("hour") or entry.get("num") is None:
             continue
         h_norm = normalizar_hora(entry["hour"])
+        prev = por_hora.get(h_norm, {})
         por_hora[h_norm] = {
             "hour": h_norm,
             "num": normalizar_clave_animal(entry["num"]),
-            "isHit": bool(entry.get("isHit", False)),
-            "hitType": entry.get("hitType"),
+            "isHit": bool(entry.get("isHit", False) or prev.get("isHit", False)),
+            "hitType": entry.get("hitType") or prev.get("hitType"),
         }
     return sorted(por_hora.values(), key=lambda x: indice_hora(x["hour"]))
 
@@ -199,15 +200,18 @@ def obtener_historico_reciente(fecha_base: datetime.date, dias: int = 7) -> Coun
     apariciones = Counter()
     for i in range(1, dias + 1):
         fecha_str = (fecha_base - datetime.timedelta(days=i)).isoformat()
-        doc = db.collection(COLECCION_RESULTADOS).document(fecha_str).get()
-        if doc.exists:
-            data = doc.to_dict() or {}
-            for op in ("lotto_activo", "la_granjita"):
-                bloque = data.get(op)
-                if isinstance(bloque, dict):
-                    for _, entry in bloque.items():
-                        if isinstance(entry, dict) and entry.get("numero") is not None:
-                            apariciones[normalizar_clave_animal(entry["numero"])] += 1
+        try:
+            doc = db.collection(COLECCION_RESULTADOS).document(fecha_str).get()
+            if doc.exists:
+                data = doc.to_dict() or {}
+                for op in ("lotto_activo", "la_granjita"):
+                    bloque = data.get(op)
+                    if isinstance(bloque, dict):
+                        for _, entry in bloque.items():
+                            if isinstance(entry, dict) and entry.get("numero") is not None:
+                                apariciones[normalizar_clave_animal(entry["numero"])] += 1
+        except Exception:
+            continue
     return apariciones
 
 
@@ -421,6 +425,16 @@ def evaluar_jornada_con_cerebro(
                 "name": ficha["name"],
                 "emoji": ficha["emoji"],
                 "type": hit_type,
+            })
+        elif curr.get("isHit") and curr.get("hitType"):
+            ficha = obtener_ficha_animal(curr["num"])
+            hits.append({
+                "id": f"{today_stamp}_{curr['hour']}_{curr['num']}",
+                "hour": curr["hour"],
+                "num": ficha["num"],
+                "name": ficha["name"],
+                "emoji": ficha["emoji"],
+                "type": curr["hitType"],
             })
         else:
             curr["isHit"] = False
