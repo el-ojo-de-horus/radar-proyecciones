@@ -52,11 +52,12 @@ function sortHistoryChronologically(historyList = []) {
   (historyList || []).forEach(entry => {
     if (!entry || !entry.hour || entry.num === undefined) return;
     const normHour = normalizeHourLabel(entry.hour);
+    const prev = mapByHour.get(normHour);
     mapByHour.set(normHour, {
       hour: normHour,
       num: normalizeAnimalNum(entry.num),
-      isHit: Boolean(entry.isHit),
-      hitType: entry.hitType || null
+      isHit: Boolean(entry.isHit || prev?.isHit),
+      hitType: entry.hitType || prev?.hitType || null
     });
   });
   return Array.from(mapByHour.values()).sort(
@@ -98,7 +99,7 @@ function parseResultsFromHtml(htmlText) {
       const rawNum = normalizeAnimalNum(match[1]);
       const normalizedHour = normalizeHourLabel(match[3]);
 
-      if (VALID_NUMS.has(rawNum) && !seenHours.has(normalizedHour)) {
+      if (VALID_NUMS.has(rawNum) && DRAW_HOURS.includes(normalizedHour) && !seenHours.has(normalizedHour)) {
         seenHours.add(normalizedHour);
         pairs.push({ hour: normalizedHour, num: rawNum });
       }
@@ -108,23 +109,23 @@ function parseResultsFromHtml(htmlText) {
   }
 
   const lowerText = cleanText.toLowerCase();
-  const lgIdx = lowerText.indexOf('resultados la granjita');
+  const laIdx = lowerText.search(/resultados?\s+lotto\s+activo|lotto\s+activo/);
+  const lgIdx = lowerText.search(/resultados?\s+la\s+granjita|la\s+granjita/);
 
   let laSlice = '';
-  const laStart = lowerText.indexOf('resultados lotto activo');
-  if (laStart !== -1) {
-    laSlice = lgIdx > laStart ? cleanText.slice(laStart, lgIdx) : cleanText.slice(laStart, laStart + 2500);
-  } else if (lgIdx !== -1) {
-    laSlice = cleanText.slice(Math.max(0, lgIdx - 2500), lgIdx);
+  if (laIdx !== -1) {
+    laSlice = lgIdx > laIdx
+      ? cleanText.slice(laIdx, lgIdx)
+      : cleanText.slice(laIdx, laIdx + 2800);
   }
 
   let lgSlice = '';
   if (lgIdx !== -1) {
     const afterLg = cleanText.slice(lgIdx);
-    const nextSectionMatch = afterLg.slice('resultados la granjita'.length).search(/\bResultados\s+[A-Za-z]/i);
+    const nextSectionMatch = afterLg.slice(12).search(/\b(?:Resultados\s+[A-Za-z]|Lotto\s+Activo\s+RD|Triple|Terminal)\b/i);
     lgSlice = nextSectionMatch !== -1
-      ? afterLg.slice(0, 'resultados la granjita'.length + nextSectionMatch)
-      : afterLg.slice(0, 2500);
+      ? afterLg.slice(0, 12 + nextSectionMatch)
+      : afterLg.slice(0, 2800);
   }
 
   return {
@@ -139,33 +140,33 @@ const SCHEDULED_NOTIFICATIONS = [
     hour: 9,
     minute: 50,
     label: '10:00 AM',
-    text: '⚠️ El resultado de las 10:00 AM está por salir. Las proyecciones de las 11:00 AM ya están listas en la App. Entra ahora y desbloquéala antes de que cambie el patrón.'
+    text: '⚠️ El bloque de las 10:00 AM está cerca. Las proyecciones actualizadas ya están listas en la App. Entra y desbloquéalas antes del cierre.'
   },
   {
     id: 'pre_1300',
     hour: 12,
     minute: 50,
     label: '01:00 PM',
-    text: '⚠️ El resultado de las 01:00 PM está por salir. Las proyecciones de las 02:00 PM ya están listas en la App. Entra ahora y desbloquéala antes de que cambie el patrón.'
+    text: '⚠️ El bloque de la 01:00 PM está cerca. Las proyecciones actualizadas ya están listas en la App. Entra y desbloquéalas antes del cierre.'
   },
   {
     id: 'pre_1600',
     hour: 15,
     minute: 50,
     label: '04:00 PM',
-    text: '⚠️ El resultado de las 04:00 PM está por salir. Las proyecciones de las 05:00 PM ya están listas en la App. Entra ahora y desbloquéala antes de que cambie el patrón.'
+    text: '⚠️ El bloque de las 04:00 PM está cerca. Las proyecciones actualizadas ya están listas en la App. Entra y desbloquéalas antes del cierre.'
   },
   {
     id: 'pre_1900',
     hour: 18,
     minute: 50,
     label: '07:00 PM',
-    text: '⚠️ El resultado de las 07:00 PM está por salir. Las proyecciones de cierre ya están listas en la App. Entra ahora y desbloquéala antes de que cambie el patrón.'
+    text: '⚠️ El bloque de cierre de las 07:00 PM está cerca. Las proyecciones actualizadas ya están listas en la App. Entra y desbloquéalas antes del cierre.'
   }
 ];
 
 async function sendTelegramMessage(botToken, chatId, text) {
-  const url = `https://api.telegram.org/bot${botToken}/sendMessage`;
+  const url = `[https://api.telegram.org/bot$](https://api.telegram.org/bot$){botToken}/sendMessage`;
   const resp = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -196,7 +197,7 @@ async function processScheduledTelegramAlerts(todayStamp, veNow) {
   const dueSlot = SCHEDULED_NOTIFICATIONS.find(slot => {
     if (sentToday.includes(slot.id)) return false;
     const slotMinutes = slot.hour * 60 + slot.minute;
-    return nowMinutes >= slotMinutes && nowMinutes <= slotMinutes + 10;
+    return nowMinutes >= slotMinutes && nowMinutes <= slotMinutes + 12;
   });
 
   if (!dueSlot) return;
@@ -231,7 +232,7 @@ async function processScheduledTelegramAlerts(todayStamp, veNow) {
     sentIds: [...sentToday, dueSlot.id],
     lastSentAt: new Date().toISOString(),
     lastDeliveredCount: delivered
-  });
+  }, { merge: true });
   console.log(`Aviso programado (${dueSlot.id}) enviado a ${delivered} usuarios.`);
 }
 
@@ -253,7 +254,7 @@ async function run() {
     console.log(`Nuevo día detectado (${todayStamp}). Reiniciando sorteos.`);
   }
 
-  const url = 'https://lotoven.com/animalitos/';
+  const url = '[https://lotoven.com/animalitos/](https://lotoven.com/animalitos/)';
   console.log('Consultando resultados oficiales en LotoVen...');
   const res = await fetch(url, {
     headers: {
@@ -289,6 +290,9 @@ async function run() {
     const nextHourLA = latestLA ? getNextHourLabel(latestLA.hour) : DRAW_HOURS[0];
     const nextHourLG = latestLG ? getNextHourLabel(latestLG.hour) : DRAW_HOURS[0];
 
+    const prevLA = isNewDayLA ? {} : (existingData.lotto_activo || {});
+    const prevLG = isNewDayLG ? {} : (existingData.la_granjita || {});
+
     await docRef.set({
       lotto_activo: {
         key: 'lotto_activo',
@@ -297,6 +301,8 @@ async function run() {
         accent: 'amber',
         dateStamp: todayStamp,
         history: laHistory,
+        hits: Array.isArray(prevLA.hits) ? prevLA.hits : [],
+        projection: prevLA.projection || null,
         lastHour: latestLA ? latestLA.hour : '',
         lastNum: latestLA ? latestLA.num : '0',
         nextHour: nextHourLA,
@@ -309,6 +315,8 @@ async function run() {
         accent: 'emerald',
         dateStamp: todayStamp,
         history: lgHistory,
+        hits: Array.isArray(prevLG.hits) ? prevLG.hits : [],
+        projection: prevLG.projection || null,
         lastHour: latestLG ? latestLG.hour : '',
         lastNum: latestLG ? latestLG.num : '0',
         nextHour: nextHourLG,
