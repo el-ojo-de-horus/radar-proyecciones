@@ -166,7 +166,7 @@ const SCHEDULED_NOTIFICATIONS = [
 ];
 
 async function sendTelegramMessage(botToken, chatId, text) {
-  const url = `[https://api.telegram.org/bot$](https://api.telegram.org/bot$){botToken}/sendMessage`;
+  const url = `https://api.telegram.org/bot${botToken}/sendMessage`;
   const resp = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -254,7 +254,7 @@ async function run() {
     console.log(`Nuevo día detectado (${todayStamp}). Reiniciando sorteos.`);
   }
 
-  const url = '[https://lotoven.com/animalitos/](https://lotoven.com/animalitos/)';
+  const url = 'https://lotoven.com/animalitos/';
   console.log('Consultando resultados oficiales en LotoVen...');
   const res = await fetch(url, {
     headers: {
