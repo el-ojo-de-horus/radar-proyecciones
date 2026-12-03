@@ -23,11 +23,10 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Configurar Python 3.11 con caché
+      - name: Configurar Python 3.11
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-          cache: 'pip'
 
       - name: Instalar dependencias (firebase-admin en Node y Python)
         run: |
