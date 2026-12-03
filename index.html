@@ -6,9 +6,7 @@
   <title>👑EL OJO DE HORUS🔥 — Radar Estadístico & Proyecciones</title>
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#0f172a" />
-  <!-- SDK oficial de Telegram Mini Apps -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <!-- SDK oficial de Monetag para Rewarded Interstitial -->
   <script src="https://libtl.com/sdk.js" data-zone="10088762" data-sdk="show_10088762"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -48,10 +46,8 @@
 </head>
 <body class="bg-obsidian text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-amber-500 selection:text-slate-950">
 
-  <!-- Contenedor de mensajes flotantes (Toast) -->
   <div id="toast-container" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2 max-w-sm ml-auto pointer-events-none"></div>
 
-  <!-- CABECERA COMPACTA -->
   <header class="bg-panel/95 backdrop-blur-md border-b border-slate-800/90 sticky top-0 z-30">
     <div class="max-w-5xl mx-auto px-3 sm:px-5 py-3 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5">
@@ -89,19 +85,19 @@
         </div>
       </div>
 
-      <!-- Indicador de estado en vivo -->
       <div class="flex items-center gap-2">
         <span id="cloud-status-pill" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[10px] font-mono text-emerald-400">
           ● Radar Activo
         </span>
+        <button onclick="requestOperatorAccess()" title="Consola de operador" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-[10px] font-semibold text-slate-300 transition">
+          🔐 Operador
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- CONTENIDO PRINCIPAL -->
   <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-5 py-4 space-y-5">
 
-    <!-- BANNER DE ACTIVACIÓN DE NOTIFICACIONES PUSH / TELEGRAM -->
     <section id="push-optin-banner" class="bg-gradient-to-r from-amber-500/15 via-slate-900 to-emerald-500/15 border border-amber-500/40 rounded-2xl p-3.5 sm:px-5 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-lg">
       <div class="flex items-center gap-3 text-center sm:text-left">
         <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-xl shrink-0">
@@ -117,7 +113,6 @@
       </button>
     </section>
 
-    <!-- PANEL COLAPSABLE DE OPERADOR (PROTEGIDO CON PIN) -->
     <section id="operator-panel" class="hidden bg-panel border border-amber-500/40 rounded-2xl p-4 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
         <div>
@@ -131,7 +126,6 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-        <!-- Control Lotto Activo -->
         <div class="bg-obsidian border border-slate-800 rounded-xl p-3.5 space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="font-extrabold text-amber-400">🦁 LOTTO ACTIVO</span>
@@ -152,7 +146,6 @@
           </button>
         </div>
 
-        <!-- Control La Granjita -->
         <div class="bg-obsidian border border-slate-800 rounded-xl p-3.5 space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="font-extrabold text-emerald-400">🐔 LA GRANJITA</span>
@@ -180,16 +173,13 @@
       </div>
     </section>
 
-    <!-- TARJETAS INDEPENDIENTES POR SORTEO (LOTTO ACTIVO Y LA GRANJITA) -->
     <section id="draws-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></section>
 
-    <!-- AVISO LEGAL DE CUMPLIMIENTO -->
     <footer class="text-center text-[11px] text-slate-500 pb-4 px-2 leading-relaxed">
       <strong>Nota Metodológica:</strong> Esta herramienta presenta indicadores estadísticos, frecuencias históricas y modelos de proyección de tendencias basados en resultados públicos. Su contenido es estrictamente informativo y analítico.
     </footer>
   </main>
 
-  <!-- MODAL DE PIN PARA PANEL OPERADOR -->
   <div id="pin-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
     <div class="bg-panel border border-amber-500/40 rounded-2xl max-w-xs w-full p-5 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
@@ -210,7 +200,6 @@
     </div>
   </div>
 
-  <!-- MODAL MONETIZADO DE DESBLOQUEO ESTRICTO -->
   <div id="ad-unlock-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
     <div class="bg-panel border border-amber-500/50 rounded-2xl max-w-md w-full p-5 space-y-4 shadow-2xl relative overflow-hidden">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
@@ -263,7 +252,6 @@
     </div>
   </div>
 
-  <!-- VISTA PURA CONECTADA A FIRESTORE (PINTA EXCLUSIVAMENTE LOS 3 PROBABLES DEL CEREBRO) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -1061,56 +1049,7 @@
     let activeUnlockTargetKey = null;
     let adTimerInterval = null;
 
-    function triggerRewardedAdFlow() {
-      const confirmBtn = document.getElementById('ad-confirm-btn');
-      const retryBtn = document.getElementById('ad-retry-btn');
-      const warningBox = document.getElementById('ad-warning-box');
-      const countdownEl = document.getElementById('ad-countdown-text');
-      const statusLabel = document.getElementById('ad-status-label');
-      const progressBar = document.getElementById('ad-progress-bar');
-
-      if (warningBox) warningBox.classList.add('hidden');
-      if (retryBtn) retryBtn.classList.add('hidden');
-      if (adTimerInterval) {
-        clearInterval(adTimerInterval);
-        adTimerInterval = null;
-      }
-
-      const hasMonetagSdk = typeof window.show_10088762 === 'function';
-
-      if (hasMonetagSdk) {
-        if (statusLabel) statusLabel.textContent = 'Mostrando anuncio patrocinado...';
-        if (countdownEl) countdownEl.textContent = 'En curso';
-        if (progressBar) progressBar.style.width = '55%';
-        if (confirmBtn) {
-          confirmBtn.disabled = true;
-          confirmBtn.className = 'px-5 py-2.5 rounded-xl bg-slate-700 text-slate-400 font-extrabold text-xs transition cursor-not-allowed';
-          confirmBtn.textContent = '⏳ Viendo anuncio...';
-        }
-
-        try {
-          window.show_10088762()
-            .then(() => {
-              if (progressBar) progressBar.style.width = '100%';
-              if (countdownEl) countdownEl.textContent = '¡Verificado!';
-              completeAdUnlock();
-            })
-            .catch(() => {
-              if (progressBar) progressBar.style.width = '0%';
-              if (countdownEl) countdownEl.textContent = 'Incompleto';
-              if (statusLabel) statusLabel.textContent = 'Anuncio cerrado antes de terminar';
-              if (warningBox) warningBox.classList.remove('hidden');
-              if (retryBtn) retryBtn.classList.remove('hidden');
-              if (confirmBtn) {
-                confirmBtn.disabled = true;
-                confirmBtn.textContent = '🔒 Bloqueado';
-              }
-            });
-          return;
-        } catch (e) {}
-      }
-
-      const totalSeconds = CONFIG_PRODUCCION.webAdDurationSeconds || 5;
+    function startCountdownFallback(totalSeconds, confirmBtn, countdownEl, statusLabel, progressBar) {
       let secondsLeft = totalSeconds;
       if (statusLabel) statusLabel.textContent = 'Verificando visualización patrocinada...';
       if (countdownEl) countdownEl.textContent = `${secondsLeft}s`;
@@ -1140,6 +1079,62 @@
           }
         }
       }, 1000);
+    }
+
+    function triggerRewardedAdFlow() {
+      const confirmBtn = document.getElementById('ad-confirm-btn');
+      const retryBtn = document.getElementById('ad-retry-btn');
+      const warningBox = document.getElementById('ad-warning-box');
+      const countdownEl = document.getElementById('ad-countdown-text');
+      const statusLabel = document.getElementById('ad-status-label');
+      const progressBar = document.getElementById('ad-progress-bar');
+
+      if (warningBox) warningBox.classList.add('hidden');
+      if (retryBtn) retryBtn.classList.add('hidden');
+      if (adTimerInterval) {
+        clearInterval(adTimerInterval);
+        adTimerInterval = null;
+      }
+
+      const totalSeconds = CONFIG_PRODUCCION.webAdDurationSeconds || 5;
+      const hasMonetagSdk = typeof window.show_10088762 === 'function';
+
+      if (hasMonetagSdk) {
+        if (statusLabel) statusLabel.textContent = 'Mostrando anuncio patrocinado...';
+        if (countdownEl) countdownEl.textContent = 'En curso';
+        if (progressBar) progressBar.style.width = '55%';
+        if (confirmBtn) {
+          confirmBtn.disabled = true;
+          confirmBtn.className = 'px-5 py-2.5 rounded-xl bg-slate-700 text-slate-400 font-extrabold text-xs transition cursor-not-allowed';
+          confirmBtn.textContent = '⏳ Viendo anuncio...';
+        }
+
+        try {
+          const adResult = window.show_10088762();
+          if (adResult && typeof adResult.then === 'function') {
+            adResult
+              .then(() => {
+                if (progressBar) progressBar.style.width = '100%';
+                if (countdownEl) countdownEl.textContent = '¡Verificado!';
+                completeAdUnlock();
+              })
+              .catch(() => {
+                if (progressBar) progressBar.style.width = '0%';
+                if (countdownEl) countdownEl.textContent = 'Incompleto';
+                if (statusLabel) statusLabel.textContent = 'Anuncio cerrado antes de terminar';
+                if (warningBox) warningBox.classList.remove('hidden');
+                if (retryBtn) retryBtn.classList.remove('hidden');
+                if (confirmBtn) {
+                  confirmBtn.disabled = true;
+                  confirmBtn.textContent = '🔒 Bloqueado';
+                }
+              });
+            return;
+          }
+        } catch (e) {}
+      }
+
+      startCountdownFallback(totalSeconds, confirmBtn, countdownEl, statusLabel, progressBar);
     }
 
     function openAdUnlockModal(sorteoKey) {
@@ -1290,7 +1285,7 @@
       renderDrawCards();
 
       const animal = getAnimalByNum(normalizedNewNum);
-      showToast(`⚡ ${draw.title}: ${animal.num} (${animal.name}) guardado. El Cerebro recalculará ${nextHour}.`);
+      showToast(`⚡ ${draw.title} (${newHour}): ${animal.num} ${animal.name} guardado. Próximo bloque: ${nextHour}.`);
     }
 
     function resetAllUnlocksForTest() {
