@@ -19,6 +19,24 @@ const VALID_NUMS = new Set([
   '31', '32', '33', '34', '35', '36'
 ]);
 
+const SOURCES = [
+  {
+    name: 'LotoVen',
+    url: 'https://lotoven.com/animalitos/',
+    mode: 'both'
+  },
+  {
+    name: 'Resultados365 (La Granjita)',
+    url: 'https://resultados365.com/resultados/la-granjita/',
+    mode: 'lg_only'
+  },
+  {
+    name: 'LottoActivo Oficial',
+    url: 'https://www.lottoactivo.com/resultados/animalitos/',
+    mode: 'la_only'
+  }
+];
+
 function normalizeAnimalNum(numRaw) {
   const s = String(numRaw ?? '0').trim();
   if (s === '00') return '00';
@@ -81,7 +99,25 @@ function getVenezuelaDateStamp() {
   return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 }
 
-function parseResultsFromHtml(htmlText) {
+function extractPairsFromText(sliceText) {
+  const drawEntryRegex = /\b(00|[0-9]|1[0-9]|2[0-9]|3[0-6])\s+([A-Za-zÁÉÍÓÚáéíóúñÑ]+(?:\s+[A-Za-zÁÉÍÓÚáéíóúñÑ]+){0,2})\s+((?:0?[1-9]|1[0-2]):[0-5][0-9]\s*(?:AM|PM))\b/gi;
+  const pairs = [];
+  const seenHours = new Set();
+
+  for (const match of sliceText.matchAll(drawEntryRegex)) {
+    const rawNum = normalizeAnimalNum(match[1]);
+    const normalizedHour = normalizeHourLabel(match[3]);
+
+    if (VALID_NUMS.has(rawNum) && DRAW_HOURS.includes(normalizedHour) && !seenHours.has(normalizedHour)) {
+      seenHours.add(normalizedHour);
+      pairs.push({ hour: normalizedHour, num: rawNum });
+    }
+  }
+
+  return pairs;
+}
+
+function parseResultsFromHtml(htmlText, mode = 'both') {
   const cleanText = htmlText
     .replace(/<script[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style[\s\S]*?<\/style>/gi, ' ')
@@ -89,49 +125,72 @@ function parseResultsFromHtml(htmlText) {
     .replace(/\s+/g, ' ')
     .trim();
 
-  const drawEntryRegex = /\b(00|[0-9]|1[0-9]|2[0-9]|3[0-6])\s+([A-Za-zÁÉÍÓÚáéíóúñÑ]+(?:\s+[A-Za-zÁÉÍÓÚáéíóúñÑ]+){0,2})\s+((?:0?[1-9]|1[0-2]):[0-5][0-9]\s*(?:AM|PM))\b/gi;
+  if (mode === 'la_only') {
+    return {
+      laPairs: extractPairsFromText(cleanText),
+      lgPairs: []
+    };
+  }
 
-  function parseSliceMatches(sliceText) {
-    const pairs = [];
-    const seenHours = new Set();
-
-    for (const match of sliceText.matchAll(drawEntryRegex)) {
-      const rawNum = normalizeAnimalNum(match[1]);
-      const normalizedHour = normalizeHourLabel(match[3]);
-
-      if (VALID_NUMS.has(rawNum) && DRAW_HOURS.includes(normalizedHour) && !seenHours.has(normalizedHour)) {
-        seenHours.add(normalizedHour);
-        pairs.push({ hour: normalizedHour, num: rawNum });
-      }
-    }
-
-    return pairs;
+  if (mode === 'lg_only') {
+    return {
+      laPairs: [],
+      lgPairs: extractPairsFromText(cleanText)
+    };
   }
 
   const lowerText = cleanText.toLowerCase();
-  const laIdx = lowerText.search(/resultados?\s+lotto\s+activo|lotto\s+activo/);
-  const lgIdx = lowerText.search(/resultados?\s+la\s+granjita|la\s+granjita/);
+  const laIdx = lowerText.search(/resultados\s+lotto\s+activo(?!\s*2)/);
+  const lgIdx = lowerText.search(/resultados\s+la\s+granjita/);
 
   let laSlice = '';
   if (laIdx !== -1) {
     laSlice = lgIdx > laIdx
       ? cleanText.slice(laIdx, lgIdx)
-      : cleanText.slice(laIdx, laIdx + 2800);
+      : cleanText.slice(laIdx, laIdx + 2200);
   }
 
   let lgSlice = '';
   if (lgIdx !== -1) {
     const afterLg = cleanText.slice(lgIdx);
-    const nextSectionMatch = afterLg.slice(12).search(/\b(?:Resultados\s+[A-Za-z]|Lotto\s+Activo\s+RD|Triple|Terminal)\b/i);
+    const nextSectionMatch = afterLg
+      .slice('resultados la granjita'.length)
+      .search(/\bresultados\s+(?!la\s+granjita)/i);
     lgSlice = nextSectionMatch !== -1
-      ? afterLg.slice(0, 12 + nextSectionMatch)
-      : afterLg.slice(0, 2800);
+      ? afterLg.slice(0, 'resultados la granjita'.length + nextSectionMatch)
+      : afterLg.slice(0, 2200);
   }
 
   return {
-    laPairs: parseSliceMatches(laSlice),
-    lgPairs: parseSliceMatches(lgSlice)
+    laPairs: extractPairsFromText(laSlice),
+    lgPairs: extractPairsFromText(lgSlice)
   };
+}
+
+async function fetchSourcePairs(source) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 12000);
+
+  try {
+    console.log(`Consultando ${source.name} (${source.url})...`);
+    const res = await fetch(source.url, {
+      signal: controller.signal,
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
+      }
+    });
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`);
+    }
+    const html = await res.text();
+    return parseResultsFromHtml(html, source.mode);
+  } catch (err) {
+    console.warn(`Aviso en fuente ${source.name}: ${err.message}`);
+    return { laPairs: [], lgPairs: [] };
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 const SCHEDULED_NOTIFICATIONS = [
@@ -254,30 +313,27 @@ async function run() {
     console.log(`Nuevo día detectado (${todayStamp}). Reiniciando sorteos.`);
   }
 
-  const url = 'https://lotoven.com/animalitos/';
-  console.log('Consultando resultados oficiales en LotoVen...');
-  const res = await fetch(url, {
-    headers: {
-      'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
-      'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
-    }
-  });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const html = await res.text();
+  const collectedLa = [];
+  const collectedLg = [];
 
-  const { laPairs, lgPairs } = parseResultsFromHtml(html);
+  for (const source of SOURCES) {
+    const { laPairs, lgPairs } = await fetchSourcePairs(source);
+    if (laPairs.length > 0) collectedLa.push(...laPairs);
+    if (lgPairs.length > 0) collectedLg.push(...lgPairs);
+  }
+
   const isBeforeFirstDraw = veNow.getHours() < 8;
 
-  if (!isBeforeFirstDraw && laPairs.length > 0) {
-    const mergedLa = sortHistoryChronologically([...laHistory, ...laPairs]);
+  if (!isBeforeFirstDraw && collectedLa.length > 0) {
+    const mergedLa = sortHistoryChronologically([...laHistory, ...collectedLa]);
     if (JSON.stringify(mergedLa.map(x => `${x.hour}:${x.num}`)) !== JSON.stringify(laHistory.map(x => `${x.hour}:${x.num}`))) {
       laHistory = mergedLa;
       changed = true;
     }
   }
 
-  if (!isBeforeFirstDraw && lgPairs.length > 0) {
-    const mergedLg = sortHistoryChronologically([...lgHistory, ...lgPairs]);
+  if (!isBeforeFirstDraw && collectedLg.length > 0) {
+    const mergedLg = sortHistoryChronologically([...lgHistory, ...collectedLg]);
     if (JSON.stringify(mergedLg.map(x => `${x.hour}:${x.num}`)) !== JSON.stringify(lgHistory.map(x => `${x.hour}:${x.num}`))) {
       lgHistory = mergedLg;
       changed = true;
