@@ -180,6 +180,178 @@
     </footer>
   </main>
 
+  <!-- Modal Planes V.I.P -->
+  <div id="vip-plans-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4" onclick="if(event.target===this) closeVipPlansModal()">
+    <div class="bg-panel border border-slate-700/80 rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-4 sm:p-5 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-2 pb-1">
+        <div class="w-full text-center pl-6">
+          <h3 class="font-black text-base sm:text-lg text-white leading-snug">
+            🌟 PLANES V.I.P — EL OJO DE HORUS 🌟
+          </h3>
+          <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+            Pronósticos diarios, tripletas y datos filtrados con <strong class="text-white font-extrabold">4 días gratis</strong> para nuevos afiliados.
+          </p>
+        </div>
+        <button onclick="closeVipPlansModal()" aria-label="Cerrar modal" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center text-sm shrink-0 transition">
+          ✕
+        </button>
+      </div>
+
+      <div class="bg-amber-950/35 border border-amber-500/40 rounded-2xl p-5 text-center space-y-3">
+        <div class="w-12 h-12 rounded-full bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-2xl mx-auto">
+          💎
+        </div>
+        <h4 class="font-extrabold text-base text-amber-400 leading-snug">
+          Conoce los Planes Disponibles
+        </h4>
+        <p class="text-xs text-slate-300 leading-relaxed max-w-xs mx-auto">
+          Revisa horarios, cobertura por lotería, beneficios y activa tu afiliación paso a paso.
+        </p>
+        <button onclick="scrollToVipPlansList()" class="px-5 py-2 rounded-full bg-amber-950/80 hover:bg-amber-900/70 border border-amber-500/50 text-amber-400 font-bold text-xs transition">
+          Ver Planes
+        </button>
+      </div>
+
+      <div id="vip-plans-list" class="space-y-4 pt-1">
+        <!-- Plan Básico -->
+        <div class="bg-obsidian/90 border border-slate-800 rounded-2xl p-4 space-y-3 text-center">
+          <div>
+            <h5 class="font-black text-base text-white flex items-center justify-center gap-1.5">
+              <span>🟢</span> <span>PLAN BÁSICO</span>
+            </h5>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">
+              DURACIÓN: 15 DÍAS
+            </div>
+            <div class="mt-2 flex items-baseline justify-center gap-1.5">
+              <span class="font-black text-2xl text-amber-400">1.500</span>
+              <span class="text-xs font-bold text-slate-200">Bolívares</span>
+            </div>
+          </div>
+
+          <ul class="text-left text-xs text-slate-200 space-y-2 pt-1">
+            <li class="flex items-start gap-2">
+              <span class="shrink-0">✅</span>
+              <span>5 pronósticos diarios: 3 (9:00 AM – 2:00 PM) y 2 (3:00 PM – 7:00 PM).</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="shrink-0">✅</span>
+              <span>1 jugada diaria destacada.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="shrink-0">🎁</span>
+              <span><strong class="text-white font-extrabold">Primeros 4 días GRATIS</strong> para nuevos afiliados.</span>
+            </li>
+          </ul>
+
+          <a
+            href="https://wa.me/584220250437?text=Hola%2C%20quiero%20solicitar%20el%20PLAN%20B%C3%81SICO%20VIP%20de%20EL%20OJO%20DE%20HORUS."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs shadow-lg shadow-emerald-500/20 transition flex items-center justify-center gap-2 leading-tight"
+          >
+            <span>💬</span>
+            <span>Solicitar Plan Básico por WhatsApp</span>
+          </a>
+        </div>
+
+        <!-- Plan Especial Tripletas -->
+        <div class="bg-obsidian/90 border border-slate-800 rounded-2xl p-4 space-y-3 text-center">
+          <div>
+            <h5 class="font-black text-base text-white flex items-center justify-center gap-1.5">
+              <span>⭐️</span> <span>PLAN ESPECIAL TRIPLETAS</span>
+            </h5>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">
+              DURACIÓN: 15 DÍAS
+            </div>
+            <div class="mt-2 flex items-baseline justify-center gap-1.5">
+              <span class="font-black text-2xl text-amber-400">1.000</span>
+              <span class="text-xs font-bold text-slate-200">Bolívares</span>
+            </div>
+          </div>
+
+          <ul class="text-left text-xs text-slate-200 space-y-2 pt-1">
+            <li class="flex items-start gap-2">
+              <span class="shrink-0">✅</span>
+              <span>3 pronósticos en tendencia: Lotto Activo, Lotto Rey y La Granjita.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="shrink-0">✅</span>
+              <span>Seguimiento directo de jugadas en tendencia.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="shrink-0">🎁</span>
+              <span><strong class="text-white font-extrabold">Primeros 4 días GRATIS</strong> para nuevos afiliados.</span>
+            </li>
+          </ul>
+
+          <a
+            href="https://wa.me/584220250437?text=Hola%2C%20quiero%20solicitar%20el%20PLAN%20ESPECIAL%20TRIPLETAS%20VIP%20de%20EL%20OJO%20DE%20HORUS."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs shadow-lg shadow-emerald-500/20 transition flex items-center justify-center gap-2 leading-tight"
+          >
+            <span>💬</span>
+            <span>Solicitar Tripletas por WhatsApp</span>
+          </a>
+        </div>
+
+        <!-- Plan Premium V.I.P -->
+        <div class="bg-obsidian/90 border border-amber-500/70 rounded-2xl p-4 space-y-3 text-center shadow-lg shadow-amber-500/10">
+          <div>
+            <h5 class="font-black text-base text-white flex items-center justify-center gap-1.5">
+              <span>😎</span> <span>PLAN PREMIUM V.I.P</span>
+            </h5>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">
+              DURACIÓN: 30 DÍAS
+            </div>
+            <div class="mt-2 flex items-baseline justify-center gap-1.5">
+              <span class="font-black text-2xl text-amber-400">2.500</span>
+              <span class="text-xs font-bold text-slate-200">Bolívares</span>
+            </div>
+          </div>
+
+          <ul class="text-left text-xs text-slate-200 space-y-2 pt-1">
+            <li class="flex items-start gap-2">
+              <span class="shrink-0">✅</span>
+              <span>5 pronósticos diarios (3 mañana / 2 tarde) + datos filtrados y exclusivos.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="shrink-0">✅</span>
+              <span>3 pronósticos en tendencia (Lotto Activo, Lotto Rey y La Granjita).</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="shrink-0">✅</span>
+              <span>Descuentos en renovaciones, regalos sorpresa y soporte personalizado.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="shrink-0">🎁</span>
+              <span><strong class="text-white font-extrabold">Primeros 4 días GRATIS</strong> para nuevos afiliados.</span>
+            </li>
+          </ul>
+
+          <a
+            href="https://wa.me/584220250437?text=Hola%2C%20quiero%20solicitar%20el%20PLAN%20PREMIUM%20V.I.P%20de%20EL%20OJO%20DE%20HORUS."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs shadow-lg shadow-emerald-500/20 transition flex items-center justify-center gap-2 leading-tight"
+          >
+            <span>💬</span>
+            <span>Solicitar Plan Premium por WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="text-center text-[11px] text-slate-400 space-y-1.5 pt-1 leading-relaxed">
+        <p>
+          <strong class="text-slate-200 font-bold">Cómo afiliarte:</strong> 1) Elige tu plan → 2) Escríbenos por los datos de pago → 3) Envía comprobante y teléfono → 4) Activa tu acceso.
+        </p>
+        <p class="text-slate-400/90">
+          Frecuencia habitual de aciertos: 3 a 4 días de lunes a viernes; 1 o 0 los fines de semana.
+        </p>
+      </div>
+    </div>
+  </div>
+
   <div id="pin-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
     <div class="bg-panel border border-amber-500/40 rounded-2xl max-w-xs w-full p-5 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
@@ -455,6 +627,22 @@
       const key = getUnlockKeyForDraw(draw, effectiveNextHour);
       memoryUnlocks[key] = true;
       safeSetStorage(key, '1');
+    }
+
+    function openVipPlansModal() {
+      const modal = document.getElementById('vip-plans-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.scrollTop = 0;
+      }
+    }
+
+    function closeVipPlansModal() {
+      document.getElementById('vip-plans-modal')?.classList.add('hidden');
+    }
+
+    function scrollToVipPlansList() {
+      document.getElementById('vip-plans-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function isOperatorAuthorized() {
@@ -804,6 +992,19 @@
       }
     }
 
+    function renderMoreInfoButtonHTML() {
+      return `
+        <button
+          type="button"
+          onclick="openVipPlansModal()"
+          class="w-full py-2.5 px-4 rounded-full bg-amber-300 hover:bg-amber-200 text-slate-950 font-black text-xs sm:text-sm shadow-md shadow-amber-400/20 transition flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <span>📲</span>
+          <span>Más Información</span>
+        </button>
+      `;
+    }
+
     function renderDrawCards() {
       const container = document.getElementById('draws-grid');
       if (!container) return;
@@ -902,10 +1103,13 @@
         let projectionSectionHTML = '';
         if (!top3Data) {
           projectionSectionHTML = `
-            <div class="bg-obsidian border border-slate-800 rounded-2xl p-4 text-center space-y-1.5">
-              <div class="text-2xl">🧠</div>
-              <p class="text-xs font-extrabold text-slate-200">Sincronizando cálculo del Cerebro...</p>
-              <p class="text-[11px] text-slate-400">Esperando lectura de cinta para el bloque de las <strong class="text-slate-200">${effectiveNextHour}</strong>.</p>
+            <div class="bg-obsidian border border-slate-800 rounded-2xl p-4 text-center space-y-3">
+              <div class="space-y-1.5">
+                <div class="text-2xl">🧠</div>
+                <p class="text-xs font-extrabold text-slate-200">Sincronizando cálculo del Cerebro...</p>
+                <p class="text-[11px] text-slate-400">Esperando lectura de cinta para el bloque de las <strong class="text-slate-200">${effectiveNextHour}</strong>.</p>
+              </div>
+              ${renderMoreInfoButtonHTML()}
             </div>
           `;
         } else if (unlocked) {
@@ -954,40 +1158,46 @@
               <p class="text-[11px] text-slate-300 bg-slate-900/70 border border-slate-800 rounded-xl px-3 py-2 leading-relaxed">
                 🧠 <strong>Lectura del Cerebro:</strong> ${top3Data.reason}
               </p>
+
+              ${renderMoreInfoButtonHTML()}
             </div>
           `;
         } else {
           projectionSectionHTML = `
-            <div class="relative bg-obsidian border border-slate-800 rounded-2xl p-4 overflow-hidden">
-              <div class="select-none blur-[6px] opacity-35 pointer-events-none space-y-3" aria-hidden="true">
-                <div class="flex justify-between">
-                  <span class="text-xs font-bold">TOP 3 PROBABLES ${effectiveNextHour}</span>
-                  <span class="text-xs font-mono">CEREBRO ACTIVO</span>
+            <div class="bg-obsidian border border-slate-800 rounded-2xl p-4 space-y-3">
+              <div class="relative rounded-xl overflow-hidden">
+                <div class="select-none blur-[6px] opacity-35 pointer-events-none space-y-3" aria-hidden="true">
+                  <div class="flex justify-between">
+                    <span class="text-xs font-bold">TOP 3 PROBABLES ${effectiveNextHour}</span>
+                    <span class="text-xs font-mono">CEREBRO ACTIVO</span>
+                  </div>
+                  <div class="h-14 bg-slate-800 rounded-xl"></div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <div class="h-10 bg-slate-800 rounded-xl"></div>
+                    <div class="h-10 bg-slate-800 rounded-xl"></div>
+                  </div>
                 </div>
-                <div class="h-14 bg-slate-800 rounded-xl"></div>
-                <div class="grid grid-cols-2 gap-2">
-                  <div class="h-10 bg-slate-800 rounded-xl"></div>
-                  <div class="h-10 bg-slate-800 rounded-xl"></div>
+
+                <div class="absolute inset-0 bg-slate-950/75 backdrop-blur-[2px] flex flex-col items-center justify-center p-4 text-center space-y-2.5">
+                  <div class="w-11 h-11 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center text-xl shadow-lg">
+                    🔒
+                  </div>
+                  <div>
+                    <h4 class="font-extrabold text-xs sm:text-sm text-white">
+                      Top 3 Probables de <span class="${titleColor}">${effectiveNextHour}</span> Listos
+                    </h4>
+                    <p class="text-[11px] text-slate-400 max-w-xs mx-auto mt-0.5">
+                      Cálculo real del Cerebro generado para las <strong class="text-slate-200">${effectiveNextHour}</strong>. Desbloquea gratis viendo un breve anuncio.
+                    </p>
+                  </div>
+                  <button onclick="openAdUnlockModal('${draw.key}')" class="px-4 py-2.5 rounded-xl font-extrabold text-xs shadow-lg transition flex items-center gap-2 ${ctaBtnStyle}">
+                    <span>📺</span>
+                    <span>Ver Anuncio y Desbloquear (${effectiveNextHour})</span>
+                  </button>
                 </div>
               </div>
 
-              <div class="absolute inset-0 bg-slate-950/75 backdrop-blur-[2px] flex flex-col items-center justify-center p-4 text-center space-y-2.5">
-                <div class="w-11 h-11 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center text-xl shadow-lg">
-                  🔒
-                </div>
-                <div>
-                  <h4 class="font-extrabold text-xs sm:text-sm text-white">
-                    Top 3 Probables de <span class="${titleColor}">${effectiveNextHour}</span> Listos
-                  </h4>
-                  <p class="text-[11px] text-slate-400 max-w-xs mx-auto mt-0.5">
-                    Cálculo real del Cerebro generado para las <strong class="text-slate-200">${effectiveNextHour}</strong>. Desbloquea gratis viendo un breve anuncio.
-                  </p>
-                </div>
-                <button onclick="openAdUnlockModal('${draw.key}')" class="px-4 py-2.5 rounded-xl font-extrabold text-xs shadow-lg transition flex items-center gap-2 ${ctaBtnStyle}">
-                  <span>📺</span>
-                  <span>Ver Anuncio y Desbloquear (${effectiveNextHour})</span>
-                </button>
-              </div>
+              ${renderMoreInfoButtonHTML()}
             </div>
           `;
         }
@@ -1464,6 +1674,9 @@
       retryRewardedAd,
       closeAdModal,
       completeAdUnlock,
+      openVipPlansModal,
+      closeVipPlansModal,
+      scrollToVipPlansList,
       syncExternalSourceNow,
       toggleUserPushNotifications,
       shareHitOnTelegram
